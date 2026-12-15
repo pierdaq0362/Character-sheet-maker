@@ -694,6 +694,25 @@
   function openPanel(){ loadState(); announceFinished(); renderLib(); refresh(); $('inventoryOverlay').style.display = 'flex'; }
   function closePanel(){ const o = $('inventoryOverlay'); if(o) o.style.display = 'none'; }
 
+  // Small API so Summons can borrow / return items (summons.js)
+  window.InventoryAPI = {
+    list(){ return state.items.filter(i=>!i.equipped && !i.inProgress).map(i=>({id:i.id, name:i.name, cat:i.cat, qty:i.qty})); },
+    take(id){
+      const k = state.items.findIndex(i=>i.id===id); if(k<0) return null;
+      const it = state.items[k]; let out;
+      if(num(it.qty,1) > 1){ it.qty = num(it.qty,1) - 1; out = Object.assign({}, it, {id:uid(), qty:1}); }
+      else { out = state.items.splice(k,1)[0]; }
+      delete out.slot; out.equipped = false; refresh(); return out;
+    },
+    give(obj){
+      const it = Object.assign({id:uid(), qty:1, equipped:false, desc:'', cat:'gear'}, obj, {equipped:false});
+      delete it.slot;
+      const st = it.stackable && state.items.find(i=>i.name===it.name && !i.equipped);
+      if(st) st.qty = num(st.qty,1) + num(it.qty,1); else state.items.push(it);
+      refresh();
+    }
+  };
+
   function init(){
     buildPanel();
     loadState();

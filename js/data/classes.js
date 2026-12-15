@@ -86,6 +86,39 @@ const SUBCLASSES = {
       {lvl:14, text:"Create Thrall: Touch an incapacitated humanoid to charm it permanently (telepathic link while charmed)."},
       {lvl:1, text:"Expanded Spell List adds: Dissonant Whispers, Tasha's Hideous Laughter, Detect Thoughts, Phantasmal Force, Clairvoyance, Sending, Confusion, Black Tentacles, Dream, Telekinesis."}
     ]
+  },
+  'Life Domain': {
+    bonusSpells: {1:['Bless','Cure Wounds'], 3:['Lesser Restoration','Spiritual Weapon'], 5:['Beacon of Hope','Revivify'], 7:['Death Ward','Guardian of Faith'], 9:['Mass Cure Wounds','Raise Dead']},
+    features: [
+      {lvl:1, text:"Bonus Proficiency: Proficiency with heavy armor."},
+      {lvl:1, text:"Disciple of Life: Healing spells of 1st level or higher restore an extra 2 + the spell's level HP."},
+      {lvl:2, text:"Channel Divinity: Preserve Life — As an action, restore up to 5 × your cleric level HP divided among creatures within 30 ft. (no more than half a creature's max HP)."},
+      {lvl:6, text:"Blessed Healer: When you heal another creature with a spell of 1st level or higher, you regain 2 + the spell's level HP."},
+      {lvl:8, text:"Divine Strike: Once per turn, a weapon hit deals +1d8 radiant damage (2d8 at level 14)."},
+      {lvl:17, text:"Supreme Healing: When you would roll dice to restore HP with a spell, use the maximum number possible instead."}
+    ]
+  },
+  'Light Domain': {
+    bonusSpells: {1:['Light','Burning Hands','Faerie Fire'], 3:['Flaming Sphere','Scorching Ray'], 5:['Daylight','Fireball'], 7:['Guardian of Faith','Wall of Fire'], 9:['Flame Strike','Scrying']},
+    features: [
+      {lvl:1, text:"Bonus Cantrip: You know the Light cantrip."},
+      {lvl:1, text:"Warding Flare: When a creature within 30 ft. that you can see attacks you, use your reaction to impose disadvantage (attacker must not be unable to be blinded). Uses equal to your Wis modifier (min 1) per long rest."},
+      {lvl:2, text:"Channel Divinity: Radiance of the Dawn — As an action, dispel magical darkness within 30 ft. and deal 2d10 + your cleric level radiant damage to hostile creatures within 30 ft. (Con save for half; creatures with total cover are unaffected)."},
+      {lvl:6, text:"Improved Flare: You can use Warding Flare when a creature attacks a creature other than you."},
+      {lvl:8, text:"Potent Spellcasting: Add your Wisdom modifier to the damage of any cleric cantrip."},
+      {lvl:17, text:"Corona of Light: As an action, emit sunlight (60 ft. bright, 30 ft. dim) for 1 minute; enemies in the bright light have disadvantage on saves against fire or radiant spells."}
+    ]
+  },
+  'War Domain': {
+    bonusSpells: {1:['Divine Favor','Shield of Faith'], 3:['Magic Weapon','Spiritual Weapon'], 5:["Crusader's Mantle",'Spirit Guardians'], 7:['Freedom of Movement','Stoneskin'], 9:['Flame Strike','Hold Monster']},
+    features: [
+      {lvl:1, text:"Bonus Proficiencies: Proficiency with martial weapons and heavy armor."},
+      {lvl:1, text:"War Priest: When you take the Attack action, you can make one weapon attack as a bonus action. Uses equal to your Wis modifier (min 1) per long rest."},
+      {lvl:2, text:"Channel Divinity: Guided Strike — When you make an attack roll, add +10 to the roll (after seeing the roll, before the outcome is known)."},
+      {lvl:6, text:"Channel Divinity: War God's Blessing — When a creature within 30 ft. makes an attack roll, use your reaction to grant it +10 to the roll."},
+      {lvl:8, text:"Divine Strike: Once per turn, a weapon hit deals +1d8 damage of the weapon's type (2d8 at level 14)."},
+      {lvl:17, text:"Avatar of Battle: Resistance to bludgeoning, piercing, and slashing damage from nonmagical weapons."}
+    ]
   }
 };
 
@@ -288,6 +321,64 @@ const CLASSES = {
     // level still needs an entry here because js/app.js reads
     // cls.slots[level] unconditionally.
     slots: Object.fromEntries(Array.from({length:20}, (_, i) => [i+1, {cantrips:0, slots:{}}]))
+  },
+
+  cleric: {
+    name: 'Cleric',
+    hitDie: 8,
+    saves: ['wis','cha'],
+    armor: 'Light armor, medium armor, shields',
+    weapons: 'Simple weapons',
+    tools: 'None',
+    skillChoice: {options:['History','Insight','Medicine','Persuasion','Religion'], count:2, label:'Cleric skill choices'},
+    spellAbility: 'wis',
+    subclassLevel: 1,
+    subclassLabel: 'Divine Domain (Subclass)',
+    subclassOptions: ['Life Domain','Light Domain','War Domain'],
+    subclasses: SUBCLASSES,
+    startingGoldFormula: '5d4 × 10 gp',
+    startingGoldAverage: 125,
+    features: [
+      {lvl:1, text:"Spellcasting: Wisdom-based prepared caster. You prepare Wis modifier + cleric level spells from the cleric list; cleric spells can be cast as rituals if they have the ritual tag and are prepared."},
+      {lvl:1, text:"Divine Domain: Choose Life, Light, or War — grants bonus domain spells (always prepared) and features."},
+      {lvl:2, text:"Channel Divinity (1/rest): Turn Undead — As an action, each undead within 30 ft. that can see or hear you makes a Wis save or is turned for 1 minute. Domain Channel Divinity option also available."},
+      {lvl:4, text:"Ability Score Improvement.", asi:true},
+      {lvl:5, text:"Destroy Undead (CR 1/2): Undead that fail their save against Turn Undead are destroyed if CR 1/2 or lower."},
+      {lvl:6, text:"Channel Divinity (2/rest)."},
+      {lvl:8, text:"Ability Score Improvement.", asi:true},
+      {lvl:8, text:"Destroy Undead (CR 1)."},
+      {lvl:10, text:"Divine Intervention: Implore your deity's aid; roll d100 — if the roll is ≤ your cleric level, it succeeds (cannot be used again for 7 days on success, or after a long rest on failure)."},
+      {lvl:11, text:"Destroy Undead (CR 2)."},
+      {lvl:12, text:"Ability Score Improvement.", asi:true},
+      {lvl:14, text:"Destroy Undead (CR 3)."},
+      {lvl:16, text:"Ability Score Improvement.", asi:true},
+      {lvl:17, text:"Destroy Undead (CR 4)."},
+      {lvl:18, text:"Channel Divinity (3/rest)."},
+      {lvl:19, text:"Ability Score Improvement.", asi:true},
+      {lvl:20, text:"Divine Intervention Improvement: Divine Intervention succeeds automatically, no roll required."}
+    ],
+    slots: {
+      1:{cantrips:3, slots:{1:2}},
+      2:{cantrips:3, slots:{1:3}},
+      3:{cantrips:3, slots:{1:4,2:2}},
+      4:{cantrips:4, slots:{1:4,2:3}},
+      5:{cantrips:4, slots:{1:4,2:3,3:2}},
+      6:{cantrips:4, slots:{1:4,2:3,3:3}},
+      7:{cantrips:4, slots:{1:4,2:3,3:3,4:1}},
+      8:{cantrips:4, slots:{1:4,2:3,3:3,4:2}},
+      9:{cantrips:4, slots:{1:4,2:3,3:3,4:3,5:1}},
+      10:{cantrips:5, slots:{1:4,2:3,3:3,4:3,5:2}},
+      11:{cantrips:5, slots:{1:4,2:3,3:3,4:3,5:2,6:1}},
+      12:{cantrips:5, slots:{1:4,2:3,3:3,4:3,5:2,6:1}},
+      13:{cantrips:5, slots:{1:4,2:3,3:3,4:3,5:2,6:1,7:1}},
+      14:{cantrips:5, slots:{1:4,2:3,3:3,4:3,5:2,6:1,7:1}},
+      15:{cantrips:5, slots:{1:4,2:3,3:3,4:3,5:2,6:1,7:1,8:1}},
+      16:{cantrips:5, slots:{1:4,2:3,3:3,4:3,5:2,6:1,7:1,8:1}},
+      17:{cantrips:5, slots:{1:4,2:3,3:3,4:3,5:2,6:1,7:1,8:1,9:1}},
+      18:{cantrips:5, slots:{1:4,2:3,3:3,4:3,5:3,6:1,7:1,8:1,9:1}},
+      19:{cantrips:5, slots:{1:4,2:3,3:3,4:3,5:3,6:2,7:1,8:1,9:1}},
+      20:{cantrips:5, slots:{1:4,2:3,3:3,4:3,5:3,6:2,7:2,8:1,9:1}}
+    }
   }
 };
 

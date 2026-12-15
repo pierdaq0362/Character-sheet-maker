@@ -956,6 +956,7 @@
           <option value="warlock">Warlock</option>
           <option value="barbarian">Barbarian</option>
           <option value="fighter">Fighter</option>
+          <option value="cleric">Cleric</option>
         </select>
       </div>
       <div class="field">
@@ -1203,6 +1204,12 @@
           <textarea name="profsLanguages" rows="5" placeholder="Armor, weapons, tools, languages..."></textarea>
         </div>
       </div>
+
+      <div class="card" id="languagesCard">
+        <h2>Languages</h2>
+        <div id="languagesBody"></div>
+        <input type="hidden" name="languagesData" id="languagesField" value="">
+      </div>
     </div>
 
     <!-- MIDDLE COLUMN: combat -->
@@ -1355,6 +1362,7 @@
   <input type="hidden" name="magicalTinkering" id="magicalTinkeringField" value="">
   <input type="hidden" name="itemCrafting" id="itemCraftingField" value="">
   <input type="hidden" name="inventory" id="inventoryField" value="">
+  <input type="hidden" name="hpTools" id="hpToolsField" value="">
 </div>
 
 <footer class="hint">
@@ -1380,6 +1388,8 @@
 <script src="js/data/itemcreator.js"></script>
 <script src="js/data/dmtodo.js"></script>
 <script src="js/data/inventory.js"></script>
+<script src="js/data/hp.js"></script>
+<script src="js/data/languages.js"></script>
 <script src="js/data/autosave.js"></script>
 </body>
 </html>

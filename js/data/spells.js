@@ -11,10 +11,36 @@ const SPELL_LISTS = {
     3: ['Blink','Dispel Magic','Elemental Weapon','Fly','Gaseous Form','Glyph of Warding','Haste','Protection from Energy','Revivify','Water Breathing','Water Walk'],
     4: ['Arcane Eye','Fabricate','Freedom of Movement',"Leomund's Secret Chest","Mordenkainen's Faithful Hound","Mordenkainen's Private Sanctum","Otiluke's Resilient Sphere",'Stone Shape','Stoneskin'],
     5: ["Animate Objects","Bigby's Hand",'Creation','Greater Restoration','Wall of Stone']
+  },
+  cleric: {
+    0: ['Guidance','Light','Mending','Resistance','Sacred Flame','Spare the Dying','Thaumaturgy'],
+    1: ['Bane','Bless','Command','Create or Destroy Water','Cure Wounds','Detect Evil and Good','Detect Magic','Detect Poison and Disease','Guiding Bolt','Healing Word','Inflict Wounds','Protection from Evil and Good','Purify Food and Drink','Sanctuary','Shield of Faith'],
+    2: ['Aid','Augury','Blindness/Deafness','Calm Emotions','Continual Flame','Enhance Ability','Find Traps','Gentle Repose','Hold Person','Lesser Restoration','Locate Object','Prayer of Healing','Protection from Poison','Silence','Spiritual Weapon','Warding Bond','Zone of Truth'],
+    3: ['Animate Dead','Beacon of Hope','Bestow Curse','Clairvoyance','Create Food and Water','Daylight','Dispel Magic','Feign Death','Glyph of Warding','Magic Circle','Mass Healing Word','Meld into Stone','Protection from Energy','Remove Curse','Revivify','Sending','Speak with Dead','Spirit Guardians','Tongues','Water Walk'],
+    4: ['Banishment','Control Water','Death Ward','Divination','Freedom of Movement','Guardian of Faith','Locate Creature','Stone Shape'],
+    5: ['Commune','Contagion','Dispel Evil and Good','Flame Strike','Geas','Greater Restoration','Hallow','Insect Plague','Legend Lore','Mass Cure Wounds','Planar Binding','Raise Dead','Scrying'],
+    6: ['Blade Barrier','Create Undead','Find the Path','Forbiddance','Harm','Heal',"Heroes' Feast",'Planar Ally','True Seeing','Word of Recall'],
+    7: ['Conjure Celestial','Divine Word','Etherealness','Fire Storm','Plane Shift','Regenerate','Resurrection','Symbol'],
+    8: ['Antimagic Field','Control Weather','Earthquake','Holy Aura'],
+    9: ['Astral Projection','Gate','Mass Heal','True Resurrection']
   }
 };
 
 const SPELL_DESCRIPTIONS = {
+  'Bless': "Up to three creatures add 1d4 to attack rolls and saving throws for 1 minute (concentration).",
+  'Spirit Guardians': "Spectral spirits surround you (15 ft.); enemies have halved speed and take 3d8 radiant/necrotic damage (Wis save for half) on entering or starting there. Concentration, 10 min.",
+  'Flame Strike': "A 10-ft.-radius, 40-ft.-high column of fire: 4d6 fire + 4d6 radiant damage, Dex save for half (+1d6 per slot above 5th).",
+  'Scrying': "Observe a creature you know on the same plane through an invisible sensor for 10 minutes (concentration).",
+  'Guardian of Faith': "A spectral guardian appears for 8 hours and deals 20 radiant damage (Dex save for half) to hostile creatures that move within 10 ft. of it, up to 60 total damage.",
+  'Spiritual Weapon': "Bonus action: create a floating spectral weapon for 1 minute; melee spell attack for 1d8 + spellcasting modifier force damage, move 20 ft. and attack as a bonus action each turn.",
+  'Beacon of Hope': "Chosen creatures have advantage on Wis and death saves and regain maximum HP from healing for 1 minute (concentration).",
+  'Daylight': "A 60-ft.-radius sphere of bright light for 1 hour; dispels darkness created by spells of 3rd level or lower.",
+  'Sacred Flame': "Cantrip: a creature you can see within 60 ft. makes a Dex save or takes 1d8 radiant damage (no benefit from cover).",
+  'Thaumaturgy': "Cantrip: minor wonders — booming voice, flickering flames, tremors, eye or door effects — for up to 1 minute.",
+  'Guiding Bolt': "Ranged spell attack, 4d6 radiant damage; the next attack against the target before your next turn has advantage.",
+  'Bane': "Up to three creatures make a Cha save or subtract 1d4 from attack rolls and saves for 1 minute (concentration).",
+  'Command': "One-word command; target makes a Wis save or obeys on its next turn (approach, drop, flee, grovel, halt).",
+  'Inflict Wounds': "Melee spell attack: 3d10 necrotic damage (+1d10 per slot above 1st).",
   'Acid Splash': "Ranged acid spray; one or two creatures within 5 ft of each other take acid damage on a failed Dex save.",
   'Dancing Lights': "Create up to four torch-sized lights (or one dim humanoid shape) that you move around within range.",
   'Fire Bolt': "Ranged spell attack that deals fire damage; scales with an extra die at higher character levels.",
@@ -143,7 +169,8 @@ const SPELL_LEVELS = {
   'Shield':1,'Thunderwave':1,'Scorching Ray':2,'Shatter':2,'Fireball':3,'Wind Wall':3,'Ice Storm':4,'Wall of Fire':4,
   'Cone of Cold':5,'Heroism':1,'Branding Smite':2,'Warding Bond':2,'Aura of Vitality':3,'Conjure Barrage':3,
   'Aura of Purity':4,'Banishing Smite':5,'Mass Cure Wounds':5,'Druidcraft':0,'Detect Poison and Disease':1,'Polymorph':4,
-  'Eldritch Blast':0,'Find Familiar':1,"Hunter's Mark":1
+  'Eldritch Blast':0,'Find Familiar':1,"Hunter's Mark":1,
+  'Burning Hands':1,'Faerie Fire':1,'Divine Favor':1,"Crusader's Mantle":3,'Hold Monster':5
 };
 
 const SPELL_DAMAGE = {

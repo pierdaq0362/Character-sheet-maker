@@ -171,6 +171,8 @@ const SUMMON_LIBRARY = {
     if(typeof showToast === 'function') showToast(`${def.name} added to Summons.`);
   }
   function removeSummon(instanceId){
+    const gone = readActive().find(s => s.id === instanceId);
+    if(gone && gone.equip && window.InventoryAPI) Object.values(gone.equip).forEach(it=> window.InventoryAPI.give(it));
     const list = readActive().filter(s => s.id !== instanceId);
     writeActive(list);
     renderSummonsList();
@@ -184,6 +186,98 @@ const SUMMON_LIBRARY = {
   // ---------------------------------------------------------------------
   // Main-page summons list
   // ---------------------------------------------------------------------
+  // ---------------------------------------------------------------------
+  // Equipment slots for summons
+  // ---------------------------------------------------------------------
+  const SUMMON_SLOTS = [
+    ['head','Head','🪖'],['neck','Neck','📿'],['back','Back','🧥'],['body','Body / barding','🦺'],
+    ['main','Main hand','🗡️'],['off','Off hand','🛡️'],['feet','Feet / paws','🥾'],['trinket','Trinket','✨']
+  ];
+  const _esc = t => String(t==null?'':t).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function gearAc(entry){
+    let b = 0;
+    Object.values((entry && entry.equip) || {}).forEach(it=>{
+      b += (parseFloat(it.acBonus) || 0);
+      if(it.cat === 'armor' && it.armorType === 'Shield') b += (parseFloat(it.ac) || 2);
+    });
+    return b;
+  }
+  function acText(def, entry){
+    const g = gearAc(entry);
+    return g ? `${def.ac + g} (${def.ac}${g>0?'+':''}${g} gear)` : `${def.ac}`;
+  }
+  function slotsHtml(entry){
+    const eq = entry.equip || {};
+    return `<div class="statblock-section-title">Equipment slots</div>
+      <div id="smSlots" style="display:grid; grid-template-columns:repeat(2,1fr); gap:6px; margin:6px 0 10px;">
+      ${SUMMON_SLOTS.map(([k,l,i])=>{
+        const it = eq[k];
+        return `<div class="sm-slot" data-slot="${k}" style="border:1.5px ${it?'solid var(--gold)':'dashed var(--line)'}; border-radius:8px; padding:5px 7px; min-height:48px; cursor:pointer; background:${it?'var(--highlight)':'var(--surface-t)'}; position:relative; font-size:12px;">
+          <div style="font-size:9px; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-soft);">${i} ${l}</div>
+          ${it ? `<b>${_esc(it.name)}</b>${it.acBonus?` <span style="color:var(--ink-soft)">(+${_esc(it.acBonus)} AC)</span>`:''}${it.note?`<div style="font-size:10.5px;color:var(--ink-soft)">${_esc(it.note)}</div>`:''}<button type="button" class="sm-x" title="Unequip" style="position:absolute;top:1px;right:4px;border:none;background:none;cursor:pointer;color:var(--ink-soft);">✕</button>`
+                 : `<span style="color:var(--ink-soft)">empty</span>`}
+        </div>`;
+      }).join('')}
+      </div>`;
+  }
+  function wireSlots(instanceId){
+    const body = document.getElementById('summonDrawerBody');
+    body.querySelectorAll('.sm-slot').forEach(el=>{
+      const slot = el.dataset.slot;
+      el.addEventListener('click', e=>{
+        if(e.target.classList.contains('sm-x')){
+          const list = readActive(); const en = list.find(s=>s.id===instanceId);
+          if(en && en.equip && en.equip[slot]){
+            if(window.InventoryAPI) window.InventoryAPI.give(en.equip[slot]);
+            delete en.equip[slot]; writeActive(list); openSummonDrawer(instanceId); renderSummonsList();
+          }
+          return;
+        }
+        openSlotPicker(instanceId, slot);
+      });
+    });
+  }
+  function openSlotPicker(instanceId, slot){
+    const old = document.getElementById('smPicker'); if(old) old.remove();
+    const label = SUMMON_SLOTS.find(x=>x[0]===slot)[1];
+    const inv = window.InventoryAPI ? window.InventoryAPI.list() : [];
+    const o = document.createElement('div');
+    o.id = 'smPicker';
+    o.style.cssText = 'position:fixed; inset:0; background:rgba(0,0,0,.5); z-index:320; display:flex; align-items:center; justify-content:center; padding:16px;';
+    o.innerHTML = `<div style="background:var(--surface); color:var(--ink); border-radius:10px; padding:14px; width:min(420px,100%); max-height:80vh; overflow:auto;">
+      <div style="display:flex; align-items:center; margin-bottom:8px;"><b style="flex:1">Equip: ${_esc(label)}</b><button type="button" id="smPickX" class="btn small">✕</button></div>
+      <div style="font-size:11px; color:var(--ink-soft); margin-bottom:4px;">From your inventory (moves the item to the summon)</div>
+      <div id="smInv" style="display:flex; flex-direction:column; gap:3px; margin-bottom:10px;">
+        ${inv.length ? inv.map(i=>`<button type="button" class="btn small" data-id="${_esc(i.id)}" style="text-align:left;">${_esc(i.name)}${i.qty>1?' ×'+i.qty:''}</button>`).join('') : '<i style="font-size:12px;color:var(--ink-soft)">No unequipped items in your inventory.</i>'}
+      </div>
+      <div style="font-size:11px; color:var(--ink-soft); margin-bottom:4px;">Or a custom item</div>
+      <input class="plain-input" id="smName" placeholder="Name (e.g. Leather collar)" style="width:100%; margin-bottom:4px;">
+      <div style="display:flex; gap:4px; margin-bottom:6px;">
+        <input class="plain-input" id="smAc" type="number" placeholder="AC bonus" style="width:90px;">
+        <input class="plain-input" id="smNote" placeholder="Note / effect" style="flex:1;">
+      </div>
+      <button type="button" class="btn small" id="smAdd">Equip custom item</button>
+    </div>`;
+    document.body.appendChild(o);
+    const close = ()=>o.remove();
+    const equip = item=>{
+      const list = readActive(); const en = list.find(s=>s.id===instanceId); if(!en) return close();
+      en.equip = en.equip || {};
+      if(en.equip[slot] && window.InventoryAPI) window.InventoryAPI.give(en.equip[slot]);
+      en.equip[slot] = item; writeActive(list); close(); openSummonDrawer(instanceId); renderSummonsList();
+    };
+    o.addEventListener('click', e=>{ if(e.target===o) close(); });
+    o.querySelector('#smPickX').onclick = close;
+    o.querySelectorAll('#smInv button').forEach(b=> b.onclick = ()=>{
+      const it = window.InventoryAPI.take(b.dataset.id);
+      if(it) equip(it);
+    });
+    o.querySelector('#smAdd').onclick = ()=>{
+      const name = o.querySelector('#smName').value.trim(); if(!name) return;
+      equip({name, cat:'gear', acBonus: parseFloat(o.querySelector('#smAc').value) || 0, note: o.querySelector('#smNote').value.trim()});
+    };
+  }
+
   function renderSummonsList(){
     const container = document.getElementById('summonsList');
     if(!container) return;
@@ -199,7 +293,7 @@ const SUMMON_LIBRARY = {
       return `<div class="summon-chip" data-id="${s.id}">
         <div>
           <div class="sc-name">${def.name}</div>
-          <div class="sc-meta">${hpText} · AC ${def.ac}</div>
+          <div class="sc-meta">${hpText} · AC ${acText(def, s)}${Object.keys(s.equip||{}).length?` · 🎒${Object.keys(s.equip).length}`:''}</div>
         </div>
         <button type="button" class="sc-remove" title="Remove">✕</button>
       </div>`;
@@ -277,7 +371,7 @@ const SUMMON_LIBRARY = {
         <div class="sb-type">${def.size} ${def.type}, ${def.alignment}</div>
       </div>
       <div class="statblock-core">
-        <div><strong>AC</strong> ${def.ac}</div>
+        <div><strong>AC</strong> ${acText(def, readActive().find(s=>s.id===instanceId))}</div>
         <div><strong>Speed</strong> ${def.speed}</div>
         <div><strong>CR</strong> ${def.cr}</div>
       </div>
@@ -313,7 +407,8 @@ const SUMMON_LIBRARY = {
 
     document.getElementById('summonDrawerTitle').textContent = def.name;
     const body = document.getElementById('summonDrawerBody');
-    body.innerHTML = renderStatBlock(def, instanceId);
+    body.innerHTML = renderStatBlock(def, instanceId) + slotsHtml(entry);
+    wireSlots(instanceId);
 
     const hpInput = document.getElementById('summonHpInput');
     if(hpInput){
