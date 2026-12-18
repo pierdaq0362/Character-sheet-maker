@@ -28,6 +28,18 @@ const MARTIAL_WEAPONS = {
   'Halberd': {dmg:'1d10', type:'slashing'}
 };
 
+const FIREARMS = {
+  'Pistol': {dmg:'1d10', type:'piercing', ranged:true},
+  'Musket': {dmg:'1d12', type:'piercing', ranged:true},
+  'Pistol, Automatic': {dmg:'2d6', type:'piercing', ranged:true},
+  'Revolver': {dmg:'2d8', type:'piercing', ranged:true},
+  'Shotgun': {dmg:'2d8', type:'piercing', ranged:true},
+  'Rifle, Hunting': {dmg:'2d10', type:'piercing', ranged:true},
+  'Rifle, Automatic': {dmg:'2d8', type:'piercing', ranged:true},
+  'Laser Pistol': {dmg:'3d6', type:'radiant', ranged:true},
+  'Laser Rifle': {dmg:'3d8', type:'radiant', ranged:true}
+};
+
 // ============================================================================
 // Weapons panel — sidebar view onto the existing #attacksTable rows (that
 // table stays the single source of truth / editor, same pattern as the
@@ -83,6 +95,8 @@ const MARTIAL_WEAPONS = {
     if(key) return WEAPONS[key];
     const mkey = Object.keys(MARTIAL_WEAPONS||{}).find(k => k.toLowerCase() === name.trim().toLowerCase());
     if(mkey) return MARTIAL_WEAPONS[mkey];
+    const fkey = Object.keys(FIREARMS).find(k => k.toLowerCase() === name.trim().toLowerCase());
+    if(fkey) return FIREARMS[fkey];
     return null;
   }
 

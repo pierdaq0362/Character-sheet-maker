@@ -51,5 +51,20 @@ const RACES = {
       "Mountain Born: You have resistance to cold damage, and you're acclimated to high altitude (including elevations above 20,000 feet).",
       "Ability Score Increase: +2 Strength, +1 Constitution (already applied to your modifiers above)."
     ]
+  },
+  vampire: {
+    name: 'Vampire',
+    speed: '30 ft',
+    asi: {cha:2, dex:1},
+    numRacialLanguages: 1,
+    features: [
+      "Darkvision: See in dim light within 60 ft. as if bright, and in darkness as if dim (no color).",
+      "Undead Resilience: Resistance to necrotic damage; advantage on saving throws against being poisoned.",
+      "Vampiric Bite: Your fanged bite is a natural melee weapon (1d4 piercing, Str or Dex). Once per turn, when you hit a creature that isn't a construct or undead, you can deal an extra 1d4 necrotic damage and regain HP equal to the necrotic damage dealt. Uses equal to your proficiency bonus per long rest.",
+      "Spider Climb: Climbing speed equal to your walking speed; you can climb difficult surfaces, including upside down on ceilings, with your hands free.",
+      "Forgo Sustenance: You don't need to eat or drink, but you can't gain the benefits of a long rest unless you've fed on blood (a creature's or a ration of it) within the past day.",
+      "Sunlight Sensitivity: Disadvantage on attack rolls and Wisdom (Perception) checks that rely on sight while you or your target is in direct sunlight.",
+      "Ability Score Increase: +2 Charisma, +1 Dexterity (already applied to your modifiers above)."
+    ]
   }
 };

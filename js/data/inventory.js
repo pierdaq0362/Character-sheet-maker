@@ -19,6 +19,12 @@
     'Simple Ranged': [
       'Light Crossbow|1d8|piercing|Ammunition (80/320), Loading, Two-handed|5|25 gp|r','Dart|1d4|piercing|Finesse, Thrown (20/60)|0.25|5 cp|r',
       'Shortbow|1d6|piercing|Ammunition (80/320), Two-handed|2|25 gp|r','Sling|1d4|bludgeoning|Ammunition (30/120)|0|1 sp|r'],
+    'Firearms (DMG)': [
+      'Pistol|1d10|piercing|Ammunition (30/90), Loading|3|150 gp|r','Musket|1d12|piercing|Ammunition (40/120), Loading, Two-handed|10|500 gp|r',
+      'Pistol, Automatic|2d6|piercing|Ammunition (50/150), Reload (15 shots)|3|75 gp|r','Revolver|2d8|piercing|Ammunition (40/120), Reload (6 shots)|3|100 gp|r',
+      'Shotgun|2d8|piercing|Ammunition (30/90), Reload (2 shots), Two-handed|7|200 gp|r','Rifle, Hunting|2d10|piercing|Ammunition (80/240), Reload (5 shots), Two-handed|8|100 gp|r',
+      'Rifle, Automatic|2d8|piercing|Ammunition (80/240), Burst Fire, Reload (30 shots), Two-handed|8|200 gp|r',
+      'Laser Pistol|3d6|radiant|Ammunition (40/120), Reload (50 shots)|2|500 gp|r','Laser Rifle|3d8|radiant|Ammunition (100/300), Reload (30 shots), Two-handed|7|2000 gp|r'],
     'Martial Melee': [
       'Battleaxe|1d8|slashing|Versatile (1d10)|4|10 gp','Flail|1d8|bludgeoning||2|10 gp',
       'Glaive|1d10|slashing|Heavy, Reach, Two-handed|6|20 gp','Greataxe|1d12|slashing|Heavy, Two-handed|7|30 gp',
@@ -50,7 +56,7 @@
     'Component Pouch|2|25 gp|g','Arcane Focus (crystal)|1|10 gp|g','Holy Symbol|1|5 gp|g','Spellbook|3|50 gp|g',"Climber's Kit|12|25 gp|g",
     'Pouch|1|5 sp|g','Sack|0.5|1 cp|g','Tent (two-person)|20|2 gp|g','Shovel|5|2 gp|g',"Miner's Pick|10|2 gp|g",'Hammer|3|1 gp|g','Piton|0.25|5 cp|g',
     'Manacles|6|2 gp|g','Ball Bearings (bag)|2|1 gp|g','Fishing Tackle|4|1 gp|g','Signal Whistle|0|5 cp|g','Oil (flask)|1|1 sp|c',
-    "Alchemist's Fire (flask)|1|50 gp|c",'Acid (vial)|1|25 gp|c','Holy Water (flask)|1|25 gp|c','Arrows (20)|1|1 gp|c','Bolts (20)|1.5|1 gp|c','Sling Bullets (20)|1.5|4 cp|c'
+    "Alchemist's Fire (flask)|1|50 gp|c",'Acid (vial)|1|25 gp|c','Holy Water (flask)|1|25 gp|c','Arrows (20)|1|1 gp|c','Bolts (20)|1.5|1 gp|c','Sling Bullets (20)|1.5|4 cp|c','Bullets, Firearm (10)|2|3 gp|c','Bullets, Modern (10)|1|3 gp|c','Energy Cell|0.5|5 gp|c'
   ];
   // name|rarity|attune|weight|cat(m/c)
   const MAGIC_META = {
