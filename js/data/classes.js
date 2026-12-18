@@ -119,6 +119,26 @@ const SUBCLASSES = {
       {lvl:8, text:"Divine Strike: Once per turn, a weapon hit deals +1d8 damage of the weapon's type (2d8 at level 14)."},
       {lvl:17, text:"Avatar of Battle: Resistance to bludgeoning, piercing, and slashing damage from nonmagical weapons."}
     ]
+  },
+  'Thief': {
+    tool: "Thieves' Tools",
+    features: [
+      {lvl:3, text:"Fast Hands: Use the bonus action from Cunning Action to make a Sleight of Hand check, use thieves' tools to disarm a trap or open a lock, or take the Use an Object action."},
+      {lvl:3, text:"Second-Story Work: Climbing no longer costs extra movement, and your running jump distance increases by a number of feet equal to your Dex modifier."},
+      {lvl:9, text:"Supreme Sneak: Advantage on Stealth checks if you move no more than half your speed on the same turn."},
+      {lvl:13, text:"Use Magic Device: Ignore all class, race, and level requirements on the use of magic items."},
+      {lvl:17, text:"Thief's Reflexes: Take two turns during the first round of any combat (at your normal initiative and at initiative minus 10); you can't use this if surprised."}
+    ]
+  },
+  'Assassin': {
+    tool: "Disguise Kit, Poisoner's Kit",
+    features: [
+      {lvl:3, text:"Bonus Proficiencies: Proficiency with the disguise kit and the poisoner's kit."},
+      {lvl:3, text:"Assassinate: Advantage on attack rolls against creatures that haven't taken a turn in combat yet; any hit you score against a surprised creature is a critical hit."},
+      {lvl:9, text:"Infiltration Expertise: Spend 7 days and 25 gp to create a flawless false identity (documentation, established acquaintances, disguise)."},
+      {lvl:13, text:"Impostor: Unerringly mimic another person's speech, writing, and behavior after studying them for 3 hours."},
+      {lvl:17, text:"Death Strike: When you hit a surprised creature, it makes a Con save (DC 8 + Dex mod + proficiency bonus) or takes double damage from your attack."}
+    ]
   }
 };
 
@@ -379,6 +399,58 @@ const CLASSES = {
       19:{cantrips:5, slots:{1:4,2:3,3:3,4:3,5:3,6:2,7:1,8:1,9:1}},
       20:{cantrips:5, slots:{1:4,2:3,3:3,4:3,5:3,6:2,7:2,8:1,9:1}}
     }
+  },
+
+  rogue: {
+    name: 'Rogue',
+    hitDie: 8,
+    saves: ['dex','int'],
+    armor: 'Light armor',
+    weapons: 'Simple weapons, hand crossbows, longswords, rapiers, shortswords',
+    tools: "Thieves' tools",
+    skillChoice: {options:['Acrobatics','Athletics','Deception','Insight','Intimidation','Investigation','Perception','Performance','Persuasion','Sleight of Hand','Stealth'], count:4, label:'Rogue skill choices'},
+    spellAbility: '',
+    subclassLevel: 3,
+    subclassLabel: 'Roguish Archetype (Subclass)',
+    subclassOptions: ['Thief','Assassin'],
+    subclasses: SUBCLASSES,
+    startingGoldFormula: '4d4 × 10 gp',
+    startingGoldAverage: 100,
+    features: [
+      {lvl:1, text:"Expertise: Double your proficiency bonus on two chosen skill proficiencies or thieves' tools."},
+      {lvl:1, text:"Sneak Attack (1d6): Once per turn, +1d6 damage on a hit with a finesse or ranged weapon if you have advantage, or another enemy of the target is within 5 ft. of it and you don't have disadvantage. The dice increase by 1d6 every odd level (2d6 at 3, 3d6 at 5 … 10d6 at 19)."},
+      {lvl:1, text:"Thieves' Cant: You know thieves' cant, a secret mix of dialect, jargon, and code, plus a set of secret signs and symbols."},
+      {lvl:2, text:"Cunning Action: Use a bonus action each turn to Dash, Disengage, or Hide."},
+      {lvl:3, text:"Roguish Archetype: Choose Thief or Assassin (see the subclass choice)."},
+      {lvl:3, text:"Sneak Attack: now 2d6."},
+      {lvl:4, text:"Ability Score Improvement.", asi:true},
+      {lvl:5, text:"Uncanny Dodge: Use your reaction to halve the damage of an attack from an attacker you can see."},
+      {lvl:5, text:"Sneak Attack: now 3d6."},
+      {lvl:6, text:"Expertise: Choose two more skill proficiencies (or thieves' tools) to gain double proficiency."},
+      {lvl:7, text:"Evasion: On a Dex save for half damage, take no damage on a success and half on a failure."},
+      {lvl:7, text:"Sneak Attack: now 4d6."},
+      {lvl:8, text:"Ability Score Improvement.", asi:true},
+      {lvl:9, text:"Roguish Archetype feature."},
+      {lvl:9, text:"Sneak Attack: now 5d6."},
+      {lvl:10, text:"Ability Score Improvement.", asi:true},
+      {lvl:11, text:"Reliable Talent: Whenever you make an ability check using a skill you're proficient in, treat a d20 roll of 9 or lower as a 10."},
+      {lvl:11, text:"Sneak Attack: now 6d6."},
+      {lvl:12, text:"Ability Score Improvement.", asi:true},
+      {lvl:13, text:"Roguish Archetype feature."},
+      {lvl:13, text:"Sneak Attack: now 7d6."},
+      {lvl:14, text:"Blindsense: If you can hear, you're aware of the location of any hidden or invisible creature within 10 ft. of you."},
+      {lvl:15, text:"Slippery Mind: Proficiency in Wisdom saving throws."},
+      {lvl:15, text:"Sneak Attack: now 8d6."},
+      {lvl:16, text:"Ability Score Improvement.", asi:true},
+      {lvl:17, text:"Roguish Archetype feature."},
+      {lvl:17, text:"Sneak Attack: now 9d6."},
+      {lvl:18, text:"Elusive: No attack roll has advantage against you while you aren't incapacitated."},
+      {lvl:19, text:"Ability Score Improvement.", asi:true},
+      {lvl:19, text:"Sneak Attack: now 10d6."},
+      {lvl:20, text:"Stroke of Luck: If your attack misses a target within range, you can turn it into a hit; or treat a failed ability check as a 20. Usable once per short/long rest."}
+    ],
+    // Non-caster: every level still needs a slots entry (js/app.js reads cls.slots[level]).
+    slots: Object.fromEntries(Array.from({length:20}, (_, i) => [i+1, {cantrips:0, slots:{}}]))
   }
 };
 

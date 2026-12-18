@@ -292,8 +292,8 @@ const SUMMON_LIBRARY = {
       const hpText = (typeof def.hp === 'number') ? `${s.currentHp!=null?s.currentHp:def.hp}/${def.hp} HP` : 'HP varies';
       return `<div class="summon-chip" data-id="${s.id}">
         <div>
-          <div class="sc-name">${def.name}</div>
-          <div class="sc-meta">${hpText} · AC ${acText(def, s)}${Object.keys(s.equip||{}).length?` · 🎒${Object.keys(s.equip).length}`:''}</div>
+          <div class="sc-name">${_esc(s.nickname || def.name)}</div>
+          <div class="sc-meta">${s.nickname ? _esc(def.name)+' · ' : ''}${hpText} · AC ${acText(def, s)}${Object.keys(s.equip||{}).length?` · 🎒${Object.keys(s.equip).length}`:''}</div>
         </div>
         <button type="button" class="sc-remove" title="Remove">✕</button>
       </div>`;
@@ -405,9 +405,16 @@ const SUMMON_LIBRARY = {
     const def = SUMMON_LIBRARY[entry.libId];
     if(!def) return;
 
-    document.getElementById('summonDrawerTitle').textContent = def.name;
+    document.getElementById('summonDrawerTitle').textContent = entry.nickname || def.name;
     const body = document.getElementById('summonDrawerBody');
-    body.innerHTML = renderStatBlock(def, instanceId) + slotsHtml(entry);
+    body.innerHTML = `<div style="display:flex; align-items:center; gap:6px; margin-bottom:8px;"><label for="summonNick" style="font-size:12px; color:var(--ink-soft);">Nickname</label><input class="plain-input" id="summonNick" maxlength="40" placeholder="${_esc(def.name)}" value="${_esc(entry.nickname||'')}" style="flex:1;"></div>` + renderStatBlock(def, instanceId) + slotsHtml(entry);
+    const nick = document.getElementById('summonNick');
+    nick.addEventListener('input', ()=>{
+      const l = readActive(); const en = l.find(x=>x.id===instanceId); if(!en) return;
+      en.nickname = nick.value.trim(); writeActive(l);
+      document.getElementById('summonDrawerTitle').textContent = en.nickname || def.name;
+      renderSummonsList();
+    });
     wireSlots(instanceId);
 
     const hpInput = document.getElementById('summonHpInput');
