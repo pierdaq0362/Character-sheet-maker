@@ -3,7 +3,7 @@
 // Persists via hidden #languagesField (generic save/load + auto-save).
 (function(){
   const ALL = ['Common','Dwarvish','Elvish','Giant','Gnomish','Goblin','Halfling','Orc','Abyssal','Celestial','Draconic','Deep Speech','Infernal','Primordial','Sylvan','Undercommon',"Thieves' Cant",'Druidic','Vedalken','Sign Language'];
-  const RACE_LANG = { vedalken:'Vedalken', tiefling:'Infernal', halfling:'Halfling', goliath:'Giant' };
+  const RACE_LANG = { vedalken:'Vedalken', tiefling:'Infernal', halfling:'Halfling', goliath:'Giant', hillDwarf:'Dwarvish', mountainDwarf:'Dwarvish', highElf:'Elvish', woodElf:'Elvish', darkElf:'Elvish', halfElf:'Elvish', dragonborn:'Draconic', forestGnome:'Gnomish', rockGnome:'Gnomish', halfOrc:'Orc' };
   const $ = id => document.getElementById(id);
   const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   let manual = [];   // [{name}]

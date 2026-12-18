@@ -66,5 +66,155 @@ const RACES = {
       "Sunlight Sensitivity: Disadvantage on attack rolls and Wisdom (Perception) checks that rely on sight while you or your target is in direct sunlight.",
       "Ability Score Increase: +2 Charisma, +1 Dexterity (already applied to your modifiers above)."
     ]
+  },
+  hillDwarf: {
+    name: "Hill Dwarf",
+    speed: '25 ft',
+    asi: {con:2, wis:1},
+    numRacialLanguages: 0,
+    features: [
+      "Darkvision: See in dim light within 60 ft. as if bright, and in darkness as if dim (no color).",
+      "Dwarven Resilience: Advantage on saves against poison, and resistance to poison damage.",
+      "Dwarven Combat Training: Proficiency with battleaxe, handaxe, light hammer, and warhammer.",
+      "Stonecunning: Add double your proficiency bonus to History checks related to the origin of stonework.",
+      "Dwarven Toughness: Your hit point maximum increases by 1, and by 1 every time you gain a level.",
+      "Speed isn't reduced by heavy armor. Languages: Common and Dwarvish.",
+      "Ability Score Increase: +2 Constitution, +1 Wisdom (already applied to your modifiers above)."
+    ]
+  },
+  mountainDwarf: {
+    name: "Mountain Dwarf",
+    speed: '25 ft',
+    asi: {con:2, str:2},
+    numRacialLanguages: 0,
+    features: [
+      "Darkvision: See in dim light within 60 ft. as if bright, and in darkness as if dim (no color).",
+      "Dwarven Resilience: Advantage on saves against poison, and resistance to poison damage.",
+      "Dwarven Combat Training: Proficiency with battleaxe, handaxe, light hammer, and warhammer.",
+      "Dwarven Armor Training: Proficiency with light and medium armor.",
+      "Stonecunning: Add double your proficiency bonus to History checks related to the origin of stonework.",
+      "Speed isn't reduced by heavy armor. Languages: Common and Dwarvish.",
+      "Ability Score Increase: +2 Constitution, +2 Strength (already applied to your modifiers above)."
+    ]
+  },
+  highElf: {
+    name: "High Elf",
+    speed: '30 ft',
+    asi: {dex:2, int:1},
+    numRacialLanguages: 1,
+    features: [
+      "Darkvision: See in dim light within 60 ft. as if bright, and in darkness as if dim (no color).",
+      "Keen Senses: Proficiency in the Perception skill.",
+      "Fey Ancestry: Advantage on saves against being charmed, and magic can't put you to sleep.",
+      "Trance: Meditate 4 hours instead of sleeping 8 for the benefits of a long rest.",
+      "Elf Weapon Training: Proficiency with longsword, shortsword, shortbow, and longbow.",
+      "Cantrip: You know one wizard cantrip of your choice (Intelligence is your spellcasting ability for it). Languages: Common, Elvish, and one extra language.",
+      "Ability Score Increase: +2 Dexterity, +1 Intelligence (already applied to your modifiers above)."
+    ]
+  },
+  woodElf: {
+    name: "Wood Elf",
+    speed: '35 ft',
+    asi: {dex:2, wis:1},
+    numRacialLanguages: 0,
+    features: [
+      "Darkvision: See in dim light within 60 ft. as if bright, and in darkness as if dim (no color).",
+      "Keen Senses: Proficiency in the Perception skill.",
+      "Fey Ancestry: Advantage on saves against being charmed, and magic can't put you to sleep.",
+      "Trance: Meditate 4 hours instead of sleeping 8 for the benefits of a long rest.",
+      "Elf Weapon Training: Proficiency with longsword, shortsword, shortbow, and longbow.",
+      "Mask of the Wild: You can attempt to hide even when only lightly obscured by foliage, heavy rain, falling snow, mist, or other natural phenomena. Languages: Common and Elvish.",
+      "Ability Score Increase: +2 Dexterity, +1 Wisdom (already applied to your modifiers above)."
+    ]
+  },
+  darkElf: {
+    name: "Dark Elf (Drow)",
+    speed: '30 ft',
+    asi: {dex:2, cha:1},
+    numRacialLanguages: 0,
+    features: [
+      "Superior Darkvision: See in dim light within 120 ft. as if bright, and in darkness as if dim (no color).",
+      "Keen Senses: Proficiency in the Perception skill.",
+      "Fey Ancestry: Advantage on saves against being charmed, and magic can't put you to sleep.",
+      "Trance: Meditate 4 hours instead of sleeping 8 for the benefits of a long rest.",
+      "Sunlight Sensitivity: Disadvantage on attack rolls and Perception checks that rely on sight while you or your target is in direct sunlight.",
+      "Drow Magic: You know Dancing Lights. At 3rd level cast Faerie Fire once per long rest; at 5th level Darkness once per long rest (Charisma).",
+      "Drow Weapon Training: Proficiency with rapiers, shortswords, and hand crossbows. Languages: Common and Elvish.",
+      "Ability Score Increase: +2 Dexterity, +1 Charisma (already applied to your modifiers above)."
+    ]
+  },
+  human: {
+    name: "Human",
+    speed: '30 ft',
+    asi: {str:1, dex:1, con:1, int:1, wis:1, cha:1},
+    numRacialLanguages: 1,
+    features: [
+      "Versatile: You gain no other racial traits — your talent is adaptability. Languages: Common and one extra language of your choice.",
+      "Ability Score Increase: +1 to every ability score (already applied to your modifiers above)."
+    ]
+  },
+  dragonborn: {
+    name: "Dragonborn",
+    speed: '30 ft',
+    asi: {str:2, cha:1},
+    numRacialLanguages: 0,
+    features: [
+      "Draconic Ancestry: Choose a dragon type (note it by hand) — it sets your breath weapon's damage type and your damage resistance.",
+      "Breath Weapon: As an action, exhale destructive energy (15-ft. cone or 5×30-ft. line, per your ancestry). Each creature in it makes a save (DC 8 + Con modifier + proficiency bonus) for half damage: 2d6, rising to 3d6 at level 6, 4d6 at 11, and 5d6 at 16. Once per short/long rest.",
+      "Damage Resistance: Resistance to the damage type of your draconic ancestry. Languages: Common and Draconic.",
+      "Ability Score Increase: +2 Strength, +1 Charisma (already applied to your modifiers above)."
+    ]
+  },
+  forestGnome: {
+    name: "Forest Gnome",
+    speed: '25 ft',
+    asi: {int:2, dex:1},
+    numRacialLanguages: 0,
+    features: [
+      "Darkvision: See in dim light within 60 ft. as if bright, and in darkness as if dim (no color).",
+      "Gnome Cunning: Advantage on all Intelligence, Wisdom, and Charisma saving throws against magic.",
+      "Natural Illusionist: You know the Minor Illusion cantrip (Intelligence).",
+      "Speak with Small Beasts: Communicate simple ideas to Small or smaller beasts. Languages: Common and Gnomish.",
+      "Ability Score Increase: +2 Intelligence, +1 Dexterity (already applied to your modifiers above)."
+    ]
+  },
+  rockGnome: {
+    name: "Rock Gnome",
+    speed: '25 ft',
+    asi: {int:2, con:1},
+    numRacialLanguages: 0,
+    features: [
+      "Darkvision: See in dim light within 60 ft. as if bright, and in darkness as if dim (no color).",
+      "Gnome Cunning: Advantage on all Intelligence, Wisdom, and Charisma saving throws against magic.",
+      "Artificer's Lore: Add double your proficiency bonus to History checks related to magic items, alchemical objects, or technological devices.",
+      "Tinker: Proficiency with tinker's tools; spend 1 hour and 10 gp to build a Tiny clockwork device (AC 5, 1 HP) that lasts 24 hours. Languages: Common and Gnomish.",
+      "Ability Score Increase: +2 Intelligence, +1 Constitution (already applied to your modifiers above)."
+    ]
+  },
+  halfElf: {
+    name: "Half-Elf",
+    speed: '30 ft',
+    asi: {cha:2, dex:1, con:1},
+    numRacialLanguages: 1,
+    features: [
+      "Darkvision: See in dim light within 60 ft. as if bright, and in darkness as if dim (no color).",
+      "Fey Ancestry: Advantage on saves against being charmed, and magic can't put you to sleep.",
+      "Skill Versatility: Proficiency in two skills of your choice (tick them by hand).",
+      "Ability Score Increase: PHB gives +2 Charisma and +1 to two other abilities of your choice — this sheet applies +1 Dexterity and +1 Constitution; edit the racial bonus fields to change them.",
+      "Languages: Common, Elvish, and one extra language."
+    ]
+  },
+  halfOrc: {
+    name: "Half-Orc",
+    speed: '30 ft',
+    asi: {str:2, con:1},
+    numRacialLanguages: 0,
+    features: [
+      "Darkvision: See in dim light within 60 ft. as if bright, and in darkness as if dim (no color).",
+      "Menacing: Proficiency in the Intimidation skill.",
+      "Relentless Endurance: When reduced to 0 HP but not killed outright, drop to 1 HP instead. Once per long rest.",
+      "Savage Attacks: On a melee weapon critical hit, roll one extra weapon damage die. Languages: Common and Orc.",
+      "Ability Score Increase: +2 Strength, +1 Constitution (already applied to your modifiers above)."
+    ]
   }
 };

@@ -67,5 +67,95 @@ const BACKGROUNDS = {
     features: [
       "Rustic Hospitality: Since you come from the ranks of the common folk, you fit in among them with ease; common folk will shield you from the law or anyone else searching for you, though they won't risk their lives for you."
     ]
+  },
+  acolyte: {
+    name: "Acolyte",
+    skills: ["insight", "religion"],
+    numLanguages: 2,
+    equipment: "A holy symbol, a prayer book or prayer wheel, 5 sticks of incense, vestments, a set of common clothes, and a belt pouch containing 15 gp.",
+    startingGp: 15,
+    features: [
+      "Shelter of the Faithful: You and your companions can receive free healing and care at a temple or shrine of your faith, and you have a connection to a specific temple where you can call on its priests for assistance."
+    ]
+  },
+  charlatan: {
+    name: "Charlatan",
+    skills: ["deception", "sleightOfHand"],
+    numLanguages: 0,
+    equipment: "A set of fine clothes, a disguise kit, tools of the con of your choice, and a belt pouch containing 15 gp. Also proficient with a disguise kit and a forgery kit.",
+    startingGp: 15,
+    features: [
+      "False Identity: You have created a second identity with documentation, acquaintances, and disguises; you can forge documents you have seen an example of."
+    ]
+  },
+  entertainer: {
+    name: "Entertainer",
+    skills: ["acrobatics", "performance"],
+    numLanguages: 0,
+    equipment: "A musical instrument (one of your choice), the favor of an admirer (love letter, lock of hair, or trinket), a costume, and a belt pouch containing 15 gp. Also proficient with a disguise kit and one musical instrument.",
+    startingGp: 15,
+    features: [
+      "By Popular Demand: You can find a place to perform and receive free lodging and food of a modest or comfortable standard, and strangers who've seen you perform tend to recognize and like you."
+    ]
+  },
+  guildArtisan: {
+    name: "Guild Artisan",
+    skills: ["insight", "persuasion"],
+    numLanguages: 1,
+    equipment: "A set of artisan's tools (one of your choice), a letter of introduction from your guild, a set of traveler's clothes, and a belt pouch containing 15 gp. Also proficient with one type of artisan's tools.",
+    startingGp: 15,
+    features: [
+      "Guild Membership: Your guild provides lodging and food if needed, legal and political support, and a funeral if you die; you must pay dues of 5 gp per month."
+    ]
+  },
+  hermit: {
+    name: "Hermit",
+    skills: ["medicine", "religion"],
+    numLanguages: 1,
+    equipment: "A scroll case stuffed full of notes from your studies, a winter blanket, a set of common clothes, an herbalism kit, and 5 gp. Also proficient with an herbalism kit.",
+    startingGp: 5,
+    features: [
+      "Discovery: Your seclusion gave you access to a unique and powerful discovery (a truth about the cosmos, a lost lore, a forgotten fact) \u2014 work out the details with your DM."
+    ]
+  },
+  noble: {
+    name: "Noble",
+    skills: ["history", "persuasion"],
+    numLanguages: 1,
+    equipment: "A set of fine clothes, a signet ring, a scroll of pedigree, and a purse containing 25 gp. Also proficient with one type of gaming set.",
+    startingGp: 25,
+    features: [
+      "Position of Privilege: People are inclined to think the best of you; you are welcome in high society and can secure an audience with a local noble."
+    ]
+  },
+  outlander: {
+    name: "Outlander",
+    skills: ["athletics", "survival"],
+    numLanguages: 1,
+    equipment: "A staff, a hunting trap, a trophy from an animal you killed, a set of traveler's clothes, and a belt pouch containing 10 gp. Also proficient with one type of musical instrument.",
+    startingGp: 10,
+    features: [
+      "Wanderer: You have an excellent memory for maps and geography, and can always recall the general layout of terrain, settlements, and other features; you can find food and fresh water for yourself and up to five others each day."
+    ]
+  },
+  sailor: {
+    name: "Sailor",
+    skills: ["athletics", "perception"],
+    numLanguages: 0,
+    equipment: "A belaying pin (club), 50 feet of silk rope, a lucky charm such as a rabbit foot or small stone with a hole in the center, a set of common clothes, and a belt pouch containing 10 gp. Also proficient with navigator's tools and vehicles (water).",
+    startingGp: 10,
+    features: [
+      "Ship's Passage: You can secure free passage on a sailing ship for yourself and your companions, in exchange for helping the crew on the journey."
+    ]
+  },
+  urchin: {
+    name: "Urchin",
+    skills: ["sleightOfHand", "stealth"],
+    numLanguages: 0,
+    equipment: "A small knife, a map of the city you grew up in, a pet mouse, a token to remember your parents by, a set of common clothes, and a belt pouch containing 10 gp. Also proficient with a disguise kit and thieves' tools.",
+    startingGp: 10,
+    features: [
+      "City Secrets: You know the secret patterns and flow of cities and can find passages through the urban sprawl; when not in combat, you and your companions can travel between any two city locations twice as fast as normal."
+    ]
   }
 };
