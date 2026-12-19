@@ -139,6 +139,33 @@ const SUBCLASSES = {
       {lvl:13, text:"Impostor: Unerringly mimic another person's speech, writing, and behavior after studying them for 3 hours."},
       {lvl:17, text:"Death Strike: When you hit a surprised creature, it makes a Con save (DC 8 + Dex mod + proficiency bonus) or takes double damage from your attack."}
     ]
+  },
+  'School of Evocation': {
+    features: [
+      {lvl:2, text:"Evocation Savant: The gold and time you must spend to copy an evocation spell into your spellbook is halved."},
+      {lvl:2, text:"Sculpt Spells: When you cast an evocation spell that affects other creatures you can see, choose 1 + the spell's level of them; they automatically succeed on their saves and take no damage if they would normally take half."},
+      {lvl:6, text:"Potent Cantrip: When a creature succeeds on a saving throw against your cantrip, it takes half the cantrip's damage (but suffers no additional effect)."},
+      {lvl:10, text:"Empowered Evocation: Add your Intelligence modifier to one damage roll of any wizard evocation spell you cast."},
+      {lvl:14, text:"Overchannel: When you cast a wizard spell of 1st–5th level that deals damage, you can deal maximum damage. The first use is free; each later use before a long rest deals 2d12 necrotic damage per spell level to you (increasing 1d12 per use)."}
+    ]
+  },
+  'School of Abjuration': {
+    features: [
+      {lvl:2, text:"Abjuration Savant: The gold and time you must spend to copy an abjuration spell into your spellbook is halved."},
+      {lvl:2, text:"Arcane Ward: When you cast an abjuration spell of 1st level or higher, create a ward with HP equal to twice your wizard level + your Intelligence modifier. It absorbs damage for you; it can be recharged by casting abjuration spells (2 HP per spell level)."},
+      {lvl:6, text:"Projected Ward: When a creature within 30 ft. takes damage, use your reaction to have your Arcane Ward absorb that damage."},
+      {lvl:10, text:"Improved Abjuration: Add your proficiency bonus to ability checks you make as part of casting Counterspell or Dispel Magic."},
+      {lvl:14, text:"Spell Resistance: Advantage on saving throws against spells, and resistance to the damage of spells."}
+    ]
+  },
+  'School of Divination': {
+    features: [
+      {lvl:2, text:"Divination Savant: The gold and time you must spend to copy a divination spell into your spellbook is halved."},
+      {lvl:2, text:"Portent: After a long rest, roll two d20s and record the numbers. You can replace any attack roll, saving throw, or ability check made by you or a creature you can see with one of these rolls (once per roll; each die is used once). Three dice at level 14."},
+      {lvl:6, text:"Expert Divination: When you cast a divination spell of 2nd level or higher, you regain one expended spell slot of a lower level (max 5th)."},
+      {lvl:10, text:"The Third Eye: As an action, gain one of darkvision (60 ft.), ethereal sight (60 ft.), greater comprehension (read any language), or see invisibility (10 ft.) until your next rest."},
+      {lvl:14, text:"Greater Portent: You roll three d20s for Portent instead of two."}
+    ]
   }
 };
 
@@ -451,6 +478,57 @@ const CLASSES = {
     ],
     // Non-caster: every level still needs a slots entry (js/app.js reads cls.slots[level]).
     slots: Object.fromEntries(Array.from({length:20}, (_, i) => [i+1, {cantrips:0, slots:{}}]))
+  },
+
+  wizard: {
+    name: 'Wizard',
+    hitDie: 6,
+    saves: ['int','wis'],
+    armor: 'None',
+    weapons: 'Daggers, darts, slings, quarterstaffs, light crossbows',
+    tools: 'None',
+    skillChoice: {options:['Arcana','History','Insight','Investigation','Medicine','Religion'], count:2, label:'Wizard skill choices'},
+    spellAbility: 'int',
+    subclassLevel: 2,
+    subclassLabel: 'Arcane Tradition (Subclass)',
+    subclassOptions: ['School of Evocation','School of Abjuration','School of Divination'],
+    subclasses: SUBCLASSES,
+    startingGoldFormula: '4d4 × 10 gp',
+    startingGoldAverage: 100,
+    features: [
+      {lvl:1, text:"Spellcasting: Intelligence-based. You keep a spellbook (start with six 1st-level wizard spells, add two per level gained, or copy others for 50 gp/level), and prepare Int modifier + wizard level spells each day. Wizard spells may be cast as rituals if they have the ritual tag, even if unprepared."},
+      {lvl:1, text:"Arcane Recovery: Once per day on a short rest, recover expended spell slots totaling up to half your wizard level (rounded up), none of 6th level or higher."},
+      {lvl:2, text:"Arcane Tradition: Choose a school of magic (see the subclass choice)."},
+      {lvl:4, text:"Ability Score Improvement.", asi:true},
+      {lvl:8, text:"Ability Score Improvement.", asi:true},
+      {lvl:12, text:"Ability Score Improvement.", asi:true},
+      {lvl:16, text:"Ability Score Improvement.", asi:true},
+      {lvl:18, text:"Spell Mastery: Choose a 1st-level and a 2nd-level wizard spell in your spellbook; cast them at their lowest level without expending a slot."},
+      {lvl:19, text:"Ability Score Improvement.", asi:true},
+      {lvl:20, text:"Signature Spells: Choose two 3rd-level wizard spells in your spellbook; they're always prepared and you can cast each once at 3rd level without a slot per short/long rest."}
+    ],
+    slots: {
+      1:{cantrips:3, slots:{1:2}},
+      2:{cantrips:3, slots:{1:3}},
+      3:{cantrips:3, slots:{1:4,2:2}},
+      4:{cantrips:4, slots:{1:4,2:3}},
+      5:{cantrips:4, slots:{1:4,2:3,3:2}},
+      6:{cantrips:4, slots:{1:4,2:3,3:3}},
+      7:{cantrips:4, slots:{1:4,2:3,3:3,4:1}},
+      8:{cantrips:4, slots:{1:4,2:3,3:3,4:2}},
+      9:{cantrips:4, slots:{1:4,2:3,3:3,4:3,5:1}},
+      10:{cantrips:5, slots:{1:4,2:3,3:3,4:3,5:2}},
+      11:{cantrips:5, slots:{1:4,2:3,3:3,4:3,5:2,6:1}},
+      12:{cantrips:5, slots:{1:4,2:3,3:3,4:3,5:2,6:1}},
+      13:{cantrips:5, slots:{1:4,2:3,3:3,4:3,5:2,6:1,7:1}},
+      14:{cantrips:5, slots:{1:4,2:3,3:3,4:3,5:2,6:1,7:1}},
+      15:{cantrips:5, slots:{1:4,2:3,3:3,4:3,5:2,6:1,7:1,8:1}},
+      16:{cantrips:5, slots:{1:4,2:3,3:3,4:3,5:2,6:1,7:1,8:1}},
+      17:{cantrips:5, slots:{1:4,2:3,3:3,4:3,5:2,6:1,7:1,8:1,9:1}},
+      18:{cantrips:5, slots:{1:4,2:3,3:3,4:3,5:3,6:1,7:1,8:1,9:1}},
+      19:{cantrips:5, slots:{1:4,2:3,3:3,4:3,5:3,6:2,7:1,8:1,9:1}},
+      20:{cantrips:5, slots:{1:4,2:3,3:3,4:3,5:3,6:2,7:2,8:1,9:1}}
+    }
   }
 };
 

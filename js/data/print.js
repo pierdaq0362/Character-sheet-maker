@@ -39,7 +39,7 @@
       body.printing input[type=checkbox]{ -webkit-appearance:checkbox; appearance:auto; border:none !important; }
       body.printing .table-scroll{ overflow:visible !important; }
       body.printing #spellsTable th:nth-child(4), body.printing #spellsTable td:nth-child(4), body.printing #spellsTable th:nth-child(6), body.printing #spellsTable td:nth-child(6){ display:none !important; }
-      body.printing #summonsCard{ display:none !important; }
+      body.printing #summonsCard, body.printing #playCard{ display:none !important; }
       body.printing tr.print-empty{ display:none !important; }
       body.printing .spell-name-custom:not([value]), body.printing .spell-name-custom[style*="display:none"]{ display:none !important; }
       body.printing #sheet{ zoom:.74; }
