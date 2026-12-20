@@ -59,6 +59,7 @@ ABILITIES.forEach(a=>{
       <span class="score-wrap"><input class="score" type="text" name="score_${a.key}" value="10" maxlength="2"></span>
     </div>
     <div class="info">
+      <button type="button" class="roll-btn" data-rollsel='[data-mod="${a.key}"]' title="Roll ${a.name} check (Shift = adv, Alt = dis)" aria-label="Roll ${a.name} check">🎲</button>
       <label>${a.name}<span class="racial-tag" data-racialtag="${a.key}"></span></label>
       <input type="hidden" name="racialBonus_${a.key}" value="0">
       <input type="hidden" name="classBonus_${a.key}" value="0">
@@ -66,6 +67,7 @@ ABILITIES.forEach(a=>{
         <input type="checkbox" name="save_prof_${a.key}">
         <span>Save</span>
         <span class="save-mod" data-save="${a.key}">+0</span>
+        <button type="button" class="roll-btn" data-rollsel='[data-save="${a.key}"]' title="Roll ${a.name} save (Shift = adv, Alt = dis)" aria-label="Roll ${a.name} saving throw">🎲</button>
       </div>
     </div>`;
   abilitiesWrap.appendChild(seal);
@@ -80,7 +82,8 @@ SKILLS.forEach(s=>{
     <input type="checkbox" name="skill_prof_${s.key}" title="Proficient">
     <input type="checkbox" name="skill_exp_${s.key}" title="Expertise">
     <span class="mod" data-skillmod="${s.key}">+0</span>
-    <span>${s.name} <span class="abbr">(${s.ab.toUpperCase()})</span></span>`;
+    <span>${s.name} <span class="abbr">(${s.ab.toUpperCase()})</span></span>
+    <button type="button" class="roll-btn" data-rollsel='[data-skillmod="${s.key}"]' title="Roll ${s.name} (Shift = adv, Alt = dis)" aria-label="Roll ${s.name}">🎲</button>`;
   skillsWrap.appendChild(row);
 });
 

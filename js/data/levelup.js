@@ -27,11 +27,12 @@
     if(lvlInput) lvlInput.value = to;
     applyBuild();
     const card = document.getElementById('choicesCard');
-    if(card){
-      card.style.display = '';
-      card.scrollIntoView({behavior:'smooth', block:'start'});
+    if(card) card.style.display = '';
+    if(window.LevelGuide) setTimeout(()=>window.LevelGuide.open(), 150);
+    else {
+      if(card) card.scrollIntoView({behavior:'smooth', block:'start'});
+      if(typeof showToast === 'function') showToast(`Now level ${to} — make your picks below, then Confirm.`);
     }
-    if(typeof showToast === 'function') showToast(`Now level ${to} — make your picks below, then Confirm.`);
   }
 
   function open(){

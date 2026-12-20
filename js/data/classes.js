@@ -194,10 +194,10 @@ const CLASSES = {
       {lvl:3, text:"The Right Tool for the Job: Spend 1 hour to magically create one set of artisan's tools in a nearby unoccupied space."},
       {lvl:4, text:"Ability Score Improvement.", asi:true},
       {lvl:6, text:"Tool Expertise: Double your proficiency bonus for ability checks with tools you're proficient in."},
-      {lvl:6, text:"Artificer Specialist feature (check your subclass)."},
+      {lvl:5, text:"Artificer Specialist feature (check your subclass)."},
       {lvl:7, text:"Flash of Genius: Reaction to add your Intelligence modifier to an ability check or saving throw made by you or a creature within 30 ft."},
       {lvl:8, text:"Ability Score Improvement.", asi:true},
-      {lvl:8, text:"Artificer Specialist feature (check your subclass)."},
+      {lvl:9, text:"Artificer Specialist feature (check your subclass)."},
       {lvl:10, text:"Magic Item Adept: Craft uncommon magic items twice as fast, and attune to up to 4 magic items."},
       {lvl:10, text:"Infuse Item: now know 8 infusions, up to 4 infused items at once."},
       {lvl:11, text:"Spell-Storing Item: Store a 1st- or 2nd-level spell in an object after a long rest for allies to use."},
@@ -226,13 +226,13 @@ const CLASSES = {
       11:{cantrips:3, slots:{1:4,2:3,3:3}},
       12:{cantrips:3, slots:{1:4,2:3,3:3}},
       13:{cantrips:3, slots:{1:4,2:3,3:3,4:1}},
-      14:{cantrips:3, slots:{1:4,2:3,3:3,4:1}},
-      15:{cantrips:3, slots:{1:4,2:3,3:3,4:2}},
-      16:{cantrips:3, slots:{1:4,2:3,3:3,4:2}},
-      17:{cantrips:3, slots:{1:4,2:3,3:3,4:3,5:1}},
-      18:{cantrips:3, slots:{1:4,2:3,3:3,4:3,5:1}},
-      19:{cantrips:3, slots:{1:4,2:3,3:3,4:3,5:2}},
-      20:{cantrips:3, slots:{1:4,2:3,3:3,4:3,5:2}}
+      14:{cantrips:4, slots:{1:4,2:3,3:3,4:1}},
+      15:{cantrips:4, slots:{1:4,2:3,3:3,4:2}},
+      16:{cantrips:4, slots:{1:4,2:3,3:3,4:2}},
+      17:{cantrips:4, slots:{1:4,2:3,3:3,4:3,5:1}},
+      18:{cantrips:4, slots:{1:4,2:3,3:3,4:3,5:1}},
+      19:{cantrips:4, slots:{1:4,2:3,3:3,4:3,5:2}},
+      20:{cantrips:4, slots:{1:4,2:3,3:3,4:3,5:2}}
     }
   },
   warlock: {

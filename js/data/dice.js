@@ -165,6 +165,14 @@
     document.addEventListener('keydown', e=>{ if(e.key === 'Escape') close(); });
 
     document.addEventListener('click', e=>{
+      const rb = e.target.closest && e.target.closest('.roll-btn[data-rollsel]');
+      if(rb){
+        const t = document.querySelector(rb.dataset.rollsel); if(!t) return;
+        const m0 = parseInt(t.textContent.replace('−','-'), 10);
+        const rm = e.shiftKey ? 'adv' : (e.altKey || e.ctrlKey) ? 'dis' : mode;
+        record(labelFor(t), rollDice(1, 20, isNaN(m0) ? 0 : m0, rm));
+        return;
+      }
       const el = e.target.closest && e.target.closest('[data-mod],[data-save],[data-skillmod],#initiative');
       if(!el || !el.closest('#sheet')) return;
       const m = parseInt(el.textContent.replace('−','-'), 10);
