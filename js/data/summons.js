@@ -7,6 +7,25 @@
 // ============================================================================
 
 const SUMMON_LIBRARY = {
+  brassweaver: {
+    name: "Brassweaver – The Lockpicker",
+    size: "Tiny", type: "construct", alignment: "unaligned", cr: "—",
+    ac: 16, hp: 25, hitDice: "—", speed: "30 ft., climb 20 ft.",
+    abilities: { str:4, dex:18, con:12, int:10, wis:10, cha:1 },
+    skills: "Sleight of Hand +8 (lock-picking), Thieves' Tools proficiency",
+    senses: "darkvision 30 ft., passive Perception 10",
+    languages: "understands its owner's commands but can't speak",
+    traits: [
+      { name:"Autonomous Movement", text:"Follows its owner, explores nearby areas, and performs simple instructions." },
+      { name:"Master Locksmith", text:"Proficient with Thieves' Tools; +8 to Dexterity (Sleight of Hand) checks made to pick locks." },
+      { name:"Eight-Legged Escape", text:"Advantage on checks to escape restraints; can move through spaces as narrow as 1 inch without squeezing." },
+      { name:"Self-Repair", text:"Regains 5 HP after a long rest if it has at least 1 HP remaining." },
+      { name:"Master Key (1/long rest)", text:"Automatically unlocks one nonmagical locked door or mechanism. Doesn't work on magical locks or seals." }
+    ],
+    actions: [
+      { name:"Lockbreaker", text:"Attempts to unlock a nonmagical lock (Dexterity (Sleight of Hand) +8). Complex locks may require a check." }
+    ]
+  },
   pseudodragon: {
     name: "Pseudodragon",
     size: "Tiny", type: "dragon", alignment: "neutral good", cr: "1/4",

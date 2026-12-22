@@ -443,13 +443,15 @@ function recalc(){
     const bonus = bonusEl ? (parseInt(bonusEl.value,10)||0) : 0;
     const classBonus = classBonusEl ? (parseInt(classBonusEl.value,10)||0) : 0;
     const base = parseInt(el.value,10);
-    scores[a.key] = mod((isNaN(base)?10:base) + bonus + classBonus);
+    const itemBonus = window.ItemFx ? window.ItemFx.abil(a.key, (isNaN(base)?10:base) + bonus + classBonus) : 0;
+    scores[a.key] = mod((isNaN(base)?10:base) + bonus + classBonus + itemBonus);
     document.querySelector(`[data-mod="${a.key}"]`).textContent = fmt(scores[a.key]);
     const tag = document.querySelector(`[data-racialtag="${a.key}"]`);
     if(tag){
       const parts = [];
       if(bonus) parts.push(`${fmt(bonus)} racial`);
       if(classBonus) parts.push(`${fmt(classBonus)} ASI`);
+      if(itemBonus) parts.push(`${fmt(itemBonus)} item`);
       tag.textContent = parts.length ? `(${parts.join(', ')})` : '';
     }
   });
@@ -548,7 +550,8 @@ function currentAbilityMod(key){
   const base = parseInt(scoreEl && scoreEl.value, 10);
   const bonus = bonusEl ? (parseInt(bonusEl.value,10)||0) : 0;
   const classBonus = classBonusEl ? (parseInt(classBonusEl.value,10)||0) : 0;
-  return mod((isNaN(base)?10:base) + bonus + classBonus);
+  const itemBonus = window.ItemFx ? window.ItemFx.abil(key, (isNaN(base)?10:base) + bonus + classBonus) : 0;
+  return mod((isNaN(base)?10:base) + bonus + classBonus + itemBonus);
 }
 
 function skillKeyByName(name){

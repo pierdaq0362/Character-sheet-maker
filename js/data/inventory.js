@@ -91,7 +91,7 @@
   const uid = () => `inv_${Date.now()}_${Math.random().toString(36).slice(2,6)}`;
 
   function field(){ return $('inventoryField'); }
-  function persist(){ const f = field(); if(f) f.value = JSON.stringify(state); }
+  function persist(){ const f = field(); if(f) f.value = JSON.stringify(state); if(window.ItemFx){ clearTimeout(persist._t); persist._t = setTimeout(()=>window.ItemFx.sync(), 0); } }
   function loadState(){
     const f = field();
     try { const s = JSON.parse((f && f.value) || ''); if(s && Array.isArray(s.items)) state = { items:s.items, maxCarry:s.maxCarry||'' }; else state = {items:[], maxCarry:''}; }
@@ -104,7 +104,8 @@
   // ---------------- capacity ----------------
   function strTotal(){
     const g = n => { const el = document.querySelector(`[name="${n}"]`); return el ? num(el.value) : 0; };
-    return (g('score_str') || 10) + g('racialBonus_str') + g('classBonus_str');
+    const b = (g('score_str') || 10) + g('racialBonus_str') + g('classBonus_str');
+    return b + (window.ItemFx ? window.ItemFx.abil('str', b, state.items) : 0);
   }
   function capacity(){
     if(state.maxCarry !== '' && num(state.maxCarry) > 0) return { cap:num(state.maxCarry), note:'custom limit' };
@@ -124,7 +125,8 @@
     const acEl = document.querySelector('[name="ac"]');
     const manual = document.querySelector('[name="acManual"]');
     if(!acEl || !manual) return;
-    if(!armor && !shield){
+    const fxAc = window.ItemFx ? window.ItemFx.ac(state.items) : 0;
+    if(!armor && !shield && !fxAc){
       if(acManaged){ manual.value = '0'; acManaged = false; const sh = $('sheet'); if(sh) sh.dispatchEvent(new Event('input')); }
       return;
     }
@@ -136,6 +138,7 @@
       ac = num(armor.ac, 10) + dexPart + num(armor.acBonus);
     } else ac = 10 + dex;
     if(shield) ac += num(shield.ac, 2) + num(shield.acBonus);
+    ac += fxAc;
     acEl.value = ac;
     manual.value = '1';
     acManaged = true;
@@ -144,6 +147,7 @@
   // ---------------- text helpers ----------------
   function statLine(it){
     const s = [];
+    if(it.fx && window.ItemFx){ const t = window.ItemFx.summary(it); if(t) s.push('✦ ' + t); }
     if(it.inProgress) s.push("🔨 In progress — can't be used yet");
     if(it.cat === 'weapon'){
       const b = num(it.bonus);
@@ -636,8 +640,20 @@
         ${chk('Requires attunement','attune')}${it.attune && !it.inProgress ? chk('Currently attuned','attuned') : ''}
         ${f('Charges','charges','number','min="0"')}${f('Max charges','chargesMax','number','min="0"')}</div>`;
     }
+    const fx = it.fx || {};
+    h += `<div class="inv-grid"><div style="grid-column:1/-1; font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-soft);">Equipped effects (optional — apply while equipped${it.attune ? ' & attuned' : ''})</div>
+      <label>AC bonus<input class="plain-input" type="number" data-fx="ac" value="${num(fx.ac) || ''}"></label>
+      <label>Ability<select class="plain-input" data-fx="ab"><option value="">—</option>${['str','dex','con','int','wis','cha'].map(a=>`<option value="${a}" ${fx.ab===a?'selected':''}>${a.toUpperCase()}</option>`).join('')}</select></label>
+      <label>Ability bonus<input class="plain-input" type="number" data-fx="abAdd" value="${num(fx.abAdd) || ''}"></label>
+      <label>Score cap<input class="plain-input" type="number" data-fx="abMax" placeholder="20" value="${num(fx.abMax) || ''}"></label>
+      <label>Max HP per level<input class="plain-input" type="number" data-fx="hpl" value="${num(fx.hpl) || ''}"></label></div>`;
     const box = $('invDFields');
     box.innerHTML = h;
+    box.querySelectorAll('[data-fx]').forEach(inp=>{
+      const upd = ()=>{ const k = inp.dataset.fx; it.fx = it.fx || {}; it.fx[k] = (inp.type === 'number') ? (inp.value === '' ? 0 : num(inp.value)) : inp.value;
+        if(!Object.values(it.fx).some(v=>v)) delete it.fx; persist(); updateAC(); renderList(); };
+      inp.addEventListener('input', upd); inp.addEventListener('change', upd);
+    });
     box.querySelectorAll('[data-k]').forEach(inp=>{
       inp.addEventListener('input', ()=> onDetailEdit(it, inp, false));
       inp.addEventListener('change', ()=> onDetailEdit(it, inp, true));

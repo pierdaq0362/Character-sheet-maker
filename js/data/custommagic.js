@@ -154,5 +154,50 @@ const CUSTOM_MAGIC_ITEMS = [
     "desc": "When you drink this potion, you regain 2d4 + 2 hit points. It tastes like citrus and honey. \n[Properties]\n- Drinking or administering the potion requires an action.\n- The potion loses its magical properties once consumed.",
     "chargesMax": 1,
     "charges": 1
+  },
+  {
+    "id": "cm_1793900000001",
+    "name": "Silvertooth Aegis",
+    "cat": "magic",
+    "rarity": "Artifact",
+    "attune": true,
+    "stackable": false,
+    "inProgress": false,
+    "slotType": "head",
+    "weight": 1,
+    "value": "Priceless",
+    "desc": "[Type] Wondrous item (leather helmet)\n\n[Description]\nA leather helmet accidentally transformed into an artifact when a silver tooth was incorporated into its design. The tooth produced a layer of living silver that spread across the helmet, reinforcing it with extraordinary durability.\n\n[Properties]\n- [Silver Reinforcement] The wearer's maximum hit points increase by an amount equal to twice their character level.\n- [Enhanced Durability] The wearer gains +1 AC while wearing the helmet.\n- [Unbreakable] The helmet cannot be destroyed by nonmagical means.\n- [Silver Resilience] When the wearer takes damage, they can use their reaction to reduce it by 1d8 + their Constitution modifier. Usable twice per long rest.\n- [Living Metal] The silver coating repairs any structural damage to the helmet after a long rest.",
+    "chargesMax": 2,
+    "charges": 2,
+    "fx": { "ac": 1, "hpl": 2 }
+  },
+{
+    "id": "cm_1793900000003",
+    "name": "Sniper Rifle – Stabilising Stand",
+    "cat": "gear",
+    "rarity": "",
+    "attune": false,
+    "stackable": false,
+    "inProgress": false,
+    "slotType": "none",
+    "weight": 0,
+    "value": "150 GP",
+    "desc": "[Type] Weapon attachment (nonmagical upgrade)\n\n[Description]\nA folding, adjustable mechanical stand attached to the sniper rifle, providing additional stability when firing from a stationary position.\n\n[Properties]\n- [Deployable Stand] Can be deployed or folded using an action.\n- [Steady Aim] While the stand is deployed and the user is stationary, the user gains +2 to attack rolls made with the rifle.\n- [Stability] The stand prevents disadvantage on attacks caused by strong winds or minor environmental instability.\n- [Limitations] Requires a reasonably stable surface. Cannot be used while moving or when the rifle cannot be properly supported.\n\n[Note] The rifle's magical scope retains all its previously established properties. The stand itself is entirely mechanical."
+  },
+{
+    "id": "cm_1793900000004",
+    "name": "Gauntlets of the Unruly Champion",
+    "cat": "magic",
+    "rarity": "Rare",
+    "attune": true,
+    "stackable": false,
+    "inProgress": false,
+    "slotType": "hands",
+    "weight": 0,
+    "value": "750 GP",
+    "desc": "[Type] Wondrous item (gauntlets) — CURSED\n\n[Description]\nOversized iron gauntlets decorated with golden stars, colourful ribbons, and the engraved words \"THE PEOPLE'S CHAMPION!\" They occasionally clap together on their own, as though congratulating their wearer.\n\n[Properties]\n- [Champion's Strength] The wearer's Strength score increases by 2, to a maximum of 22.\n- [Crowd Favourite] Whenever the wearer enters a Rage, the gauntlets emit a loud fanfare audible within 30 feet.\n- [Unstoppable Contestant] While raging, the wearer has advantage on Strength (Athletics) checks and Strength saving throws.\n- [Bonus Round] Once per long rest, when the wearer hits a creature with a melee weapon attack while raging, the attack deals an additional 2d6 force damage.\n\n[Curse]\n- [The Show Must Go On] The gauntlets cannot be voluntarily removed once attuned. Remove Curse or similar magic is required.\n- [Compulsive Competitor] Whenever the wearer is challenged to a contest, competition, or physical test, they must succeed on a DC 15 Wisdom saving throw or feel compelled to participate.",
+    "chargesMax": 1,
+    "charges": 1,
+    "fx": { "ab": "str", "abAdd": 2, "abMax": 22 }
   }
 ];

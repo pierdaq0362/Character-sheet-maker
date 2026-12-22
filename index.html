@@ -638,7 +638,7 @@
   /* layout grid */
   .grid{
     display:grid;
-    grid-template-columns:230px 1fr 300px;
+    grid-template-columns:280px 1fr 300px;
     gap:16px;
     margin-top:16px;
     align-items:start;
@@ -727,7 +727,12 @@
   }
   .roll-btn:hover{background:var(--highlight);}
   .roll-btn:active{transform:scale(.92);}
-  .seal .info > .roll-btn{position:absolute; top:-2px; right:0;}
+  .seal .info > .roll-btn{position:absolute; top:-3px; right:0; width:24px; height:24px; font-size:12px;}
+  .seal .save-line .roll-btn{width:24px; height:24px; font-size:12px;}
+  .seal .info{padding:2px 0;}
+  .seal .save-line{margin-top:8px !important;}
+  .seal .info > label{padding-right:30px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .seal .save-line{padding-right:0; min-width:0;}
   .seal .save-line .roll-btn{margin-left:auto;}
   .stat-box .roll-btn{margin-top:3px;}
   @media print{ .roll-btn{display:none !important;} }
@@ -761,14 +766,17 @@
   /* skills */
   .skill-row{
     display:grid;
-    grid-template-columns:20px 20px 34px 1fr 26px;
+    grid-template-columns:16px 16px 30px minmax(0,1fr) 24px;
     align-items:center;
-    gap:7px;
+    gap:5px;
     padding:3px 2px;
-    font-size:14px;
+    font-size:13px;
     border-bottom:1px dotted var(--line);
   }
   .skill-row:last-child{border-bottom:none;}
+  .skill-row > span:nth-child(4){white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0;}
+  .skill-row .roll-btn{width:22px; height:22px; font-size:11px; justify-self:end;}
+  .skill-row .abbr{font-size:9px;}
   .skill-row .mod{font-family:'JetBrains Mono',monospace; font-weight:700; text-align:right; color:var(--burgundy);}
   .skill-row .abbr{font-size:10px; color:var(--ink-soft); font-family:'Cinzel',serif;}
   .skill-row input[type=checkbox]{accent-color:var(--burgundy);}
@@ -1397,6 +1405,7 @@
   <input type="hidden" name="inventory" id="inventoryField" value="">
   <input type="hidden" name="hpTools" id="hpToolsField" value="">
   <input type="hidden" name="playTools" id="playToolsField" value="">
+  <input type="hidden" name="fxHpApplied" value="0">
 </div>
 
 <footer class="hint">
@@ -1425,6 +1434,7 @@
 <script src="js/data/dmtodo.js"></script>
 <script src="js/data/inventory.js"></script>
 <script src="js/data/hp.js"></script>
+<script src="js/data/itemeffects.js"></script>
 <script src="js/data/languages.js"></script>
 <script src="js/data/print.js"></script>
 <script src="js/data/play.js"></script>

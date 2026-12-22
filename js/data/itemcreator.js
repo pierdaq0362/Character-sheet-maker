@@ -140,6 +140,12 @@
         <label>Equipment slot<select class="plain-input" id="icSlot"><option value="auto">Auto-detect</option><option value="head">Head</option><option value="neck">Neck</option><option value="back">Back (cloak)</option><option value="body">Body (armor/robes)</option><option value="hands">Hands</option><option value="belt">Belt</option><option value="feet">Feet</option><option value="ring">Ring</option><option value="hand">Held in a hand</option><option value="shield">Shield (off hand)</option><option value="trinket">Trinket / carried</option><option value="none">Not wearable</option></select></label>
         <label class="chk full"><input type="checkbox" id="icProg"> 🔨 In progress — players can see it, but can't equip or use it yet</label>
         <label>Max charges (0 = none)<input class="plain-input" id="icCharges" type="number" min="0"></label>
+        <div class="ic-sub full">Equipped effects (optional — auto-applied to the wearer's sheet)</div>
+        <label>AC bonus<input class="plain-input" id="icFxAc" type="number"></label>
+        <label>Ability<select class="plain-input" id="icFxAb"><option value="">—</option><option value="str">STR</option><option value="dex">DEX</option><option value="con">CON</option><option value="int">INT</option><option value="wis">WIS</option><option value="cha">CHA</option></select></label>
+        <label>Ability bonus<input class="plain-input" id="icFxAdd" type="number"></label>
+        <label>Score cap<input class="plain-input" id="icFxMax" type="number" placeholder="20"></label>
+        <label>Max HP per level<input class="plain-input" id="icFxHpl" type="number"></label>
       </div>
       <div id="icWeaponBox" class="ic-grid">
         <div class="ic-sub full">Weapon stats</div>
@@ -179,6 +185,7 @@
     $('icValue').value = it.value || '';
     $('icAttune').checked = !!it.attune;
     $('icCharges').value = it.chargesMax || 0;
+    { const fx = it.fx || {}; $('icFxAc').value = fx.ac || ''; $('icFxAb').value = fx.ab || ''; $('icFxAdd').value = fx.abAdd || ''; $('icFxMax').value = fx.abMax || ''; $('icFxHpl').value = fx.hpl || ''; }
     $('icDmg').value = it.dmg || ''; $('icDmgType').value = it.dmgType || ''; $('icProps').value = it.props || '';
     $('icBonus').value = it.bonus || 0; $('icRanged').checked = !!it.ranged;
     $('icArmorType').value = (it.armorType && it.armorType !== 'Shield') ? it.armorType : 'Light';
@@ -210,6 +217,9 @@
         attune: !!$('icRarity').value && $('icAttune').checked, stackable: $('icStack').checked, inProgress: $('icProg').checked, slotType: $('icSlot').value === 'auto' ? undefined : $('icSlot').value, weight: num($('icWeight').value), value: $('icValue').value.trim(), desc: $('icDesc').value };
       const cm = Math.max(0, Math.round(num($('icCharges').value)));
       if(cm){ out.chargesMax = cm; out.charges = cm; }
+      { const fx = { ac:num($('icFxAc').value), ab:$('icFxAb').value, abAdd:num($('icFxAdd').value), abMax:num($('icFxMax').value), hpl:num($('icFxHpl').value) };
+        if(!fx.ab || !fx.abAdd){ delete fx.ab; delete fx.abAdd; delete fx.abMax; }
+        Object.keys(fx).forEach(k=>{ if(!fx[k]) delete fx[k]; }); if(Object.keys(fx).length) out.fx = fx; }
       if(t === 'weapon') Object.assign(out, { dmg:$('icDmg').value.trim(), dmgType:$('icDmgType').value.trim(), props:$('icProps').value.trim(), bonus:num($('icBonus').value), ranged:$('icRanged').checked, prof:true });
       if(t === 'armor') Object.assign(out, { armorType:$('icArmorType').value, ac:num($('icAc').value,11), acBonus:num($('icAcBonus').value), dexCap:num($('icDexCap').value,99), strReq:num($('icStr').value), stealthDis:$('icStealth').checked });
       if(t === 'shield') Object.assign(out, { armorType:'Shield', ac:num($('icAc').value,2), acBonus:num($('icAcBonus').value), dexCap:0, strReq:0, stealthDis:false });
