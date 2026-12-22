@@ -110,7 +110,7 @@
     const list = readJSON('activeSummonsField', []);
     if(!Array.isArray(list) || !list.length || typeof SUMMON_LIBRARY === 'undefined') return '';
     const blocks = list.map(s=>{
-      const d = SUMMON_LIBRARY[s.libId]; if(!d) return '';
+      const d = (window.resolveSummonDef ? window.resolveSummonDef(s.libId) : SUMMON_LIBRARY[s.libId]); if(!d) return '';
       let g = 0; Object.values(s.equip||{}).forEach(it=>{ g += num(it.acBonus); if(it.cat==='armor' && it.armorType==='Shield') g += num(it.ac,2); });
       const ab = ['str','dex','con','int','wis','cha'].map(a=>`<span><b>${a.toUpperCase()}</b> ${d.abilities[a]} (${sg(Math.floor((d.abilities[a]-10)/2))})</span>`).join('');
       const gear = Object.entries(s.equip||{}).map(([k,it])=>`${esc(SL[k]||k)}: ${esc(it.name)}${it.acBonus?` (+${esc(it.acBonus)} AC)`:''}`).join(' · ');

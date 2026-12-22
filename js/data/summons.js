@@ -6,7 +6,81 @@
 // bonuses from the stat block (not derived from the character sheet).
 // ============================================================================
 
+// ---------------------------------------------------------------------------
+// Level-scaled summons: an entry may carry dynamic(ctx) which returns overrides
+// (hp, ac, traits, actions…). ctx comes from the sheet (Artificer level, Int mod,
+// proficiency bonus, spell save DC / attack). resolveSummonDef() is used everywhere
+// the stat block is read.
+// ---------------------------------------------------------------------------
+function summonSheetCtx(){
+  const txt = (document.querySelector('[name="classLevel"]')||{}).value || '';
+  const m = txt.match(/artificer\D*(\d+)/i) || txt.match(/(\d+)/);
+  let level = m ? parseInt(m[1],10) : 0;
+  if(!level && typeof ACTIVE !== 'undefined' && ACTIVE.level) level = ACTIVE.level;
+  level = Math.max(1, level || 1);
+  let intMod = 0; try { intMod = currentAbilityMod('int'); } catch(e){}
+  const prof = parseInt(((document.getElementById('profBonus')||{}).textContent||'+2').replace('+',''),10) || 2;
+  return { level, intMod, prof, dc: 8 + prof + intMod, atk: prof + intMod };
+}
+function resolveSummonDef(libId){
+  const base = SUMMON_LIBRARY[libId]; if(!base) return base;
+  if(typeof base.dynamic !== 'function') return base;
+  return Object.assign({}, base, base.dynamic(summonSheetCtx(), base));
+}
+window.resolveSummonDef = resolveSummonDef;
+
+function cannonDynamic(c, base){
+  const x = c.level >= 9 ? '3d8' : '2d8';   // Explosive Cannon (9th): +1d8
+  const acts = [], traits = [
+    { name:"Immunities", text:"Immune to poison and psychic damage." },
+    { name:"Command (bonus action)", text:"On your turn, use a bonus action to command it (within 60 ft). It then takes ONE action of its type, or the Dodge action. If you don't command it, it only Dodges. It can move 15 ft as part of the command. Lasts 1 hour or until destroyed/dismissed." },
+    { name:"Create / Dismiss", text:"Created as an action (once per long rest, or by spending a spell slot) with Tinker's Tools within 5 ft; it can be dismissed at any time (no action). You can have only one (two at 15th)." }
+  ];
+  if(c.level >= 15) traits.push({ name:"Fortified Position (15th)", text:"You and allies within 10 ft of the cannon have half cover." });
+  if(base.cannon === 'flame') acts.push({ name:"Flamethrower", save:{ ability:"Dex", dc:c.dc }, damage:x, type:"fire", text:`15-ft cone. Each creature makes a Dexterity save (DC ${c.dc}) or takes ${x} fire damage, half on a success. Flammable objects not worn/carried ignite.` });
+  if(base.cannon === 'ballista') acts.push({ name:"Force Ballista", toHit:c.atk, damage:x, type:"force", text:`Ranged spell attack, range 120 ft. On a hit: ${x} force damage and the target is pushed up to 5 ft away from the cannon.` });
+  if(base.cannon === 'protector') acts.push({ name:"Protector", damage:`1d8+${Math.max(1,c.intMod)}`, type:"temp HP", text:"Emits a burst of positive energy: it and each creature of your choice within 10 ft gain temporary hit points equal to 1d8 + your Int modifier (min +1)." });
+  if(c.level >= 9) acts.push({ name:"Detonate (9th)", save:{ ability:"Dex", dc:c.dc }, damage:"3d8", type:"force", text:`Use your action (within 60 ft) to destroy it: each creature in a 20-ft radius makes a Dexterity save (DC ${c.dc}) or takes 3d8 force damage, half on a success.` });
+  return { hp: 5*c.level, hitDice: `5 × Artificer level (${c.level})`, traits, actions: acts, senses: "—" };
+}
+
 const SUMMON_LIBRARY = {
+  cannonFlamethrower: {
+    name: "Eldritch Cannon – Flamethrower",
+    size: "Small or Tiny", type: "construct", alignment: "unaligned", cr: "—",
+    ac: 18, hp: 5, hitDice: "5 × Artificer level", speed: "15 ft. (move up to 15 ft. as part of your bonus-action command)",
+    abilities: { str:10, dex:10, con:10, int:10, wis:10, cha:10 },
+    skills: "—",
+    senses: "—",
+    languages: "—",
+    cannon: "flame",
+    dynamic: cannonDynamic,
+    traits: [], actions: []
+  },
+  cannonBallista: {
+    name: "Eldritch Cannon – Force Ballista",
+    size: "Small or Tiny", type: "construct", alignment: "unaligned", cr: "—",
+    ac: 18, hp: 5, hitDice: "5 × Artificer level", speed: "15 ft. (move up to 15 ft. as part of your bonus-action command)",
+    abilities: { str:10, dex:10, con:10, int:10, wis:10, cha:10 },
+    skills: "—",
+    senses: "—",
+    languages: "—",
+    cannon: "ballista",
+    dynamic: cannonDynamic,
+    traits: [], actions: []
+  },
+  cannonProtector: {
+    name: "Eldritch Cannon – Protector",
+    size: "Small or Tiny", type: "construct", alignment: "unaligned", cr: "—",
+    ac: 18, hp: 5, hitDice: "5 × Artificer level", speed: "15 ft. (move up to 15 ft. as part of your bonus-action command)",
+    abilities: { str:10, dex:10, con:10, int:10, wis:10, cha:10 },
+    skills: "—",
+    senses: "—",
+    languages: "—",
+    cannon: "protector",
+    dynamic: cannonDynamic,
+    traits: [], actions: []
+  },
   brassweaver: {
     name: "Brassweaver – The Lockpicker",
     size: "Tiny", type: "construct", alignment: "unaligned", cr: "—",
@@ -86,18 +160,24 @@ const SUMMON_LIBRARY = {
   homunculusServant: {
     name: "Homunculus Servant",
     size: "Tiny", type: "construct", alignment: "neutral", cr: "—",
-    ac: 13, hp: "5 + Artificer level + Int modifier", hitDice: "(see HP field — level-scaled, not fixed)", speed: "20 ft., fly 30 ft. (or climb/swim depending on form)",
+    ac: 13, hp: 5, hitDice: "Artificer level + Int mod", speed: "20 ft., fly 30 ft.",
     abilities: { str:4, dex:15, con:12, int:10, wis:10, cha:7 },
-    skills: "—",
+    skills: "Perception +4 (adds your proficiency bonus), Stealth +4",
     senses: "darkvision 60 ft., passive Perception 10",
-    languages: "understands the languages you know but can't speak",
-    traits: [
-      { name:"Simplified reference", text:"Artificer class feature (Tasha's Cauldron of Everything) — its HP and attack bonus actually scale with your Artificer level and Intelligence modifier. Numbers below assume a rough level 5 Artificer; adjust as needed." },
-      { name:"Telepathic Bond", text:"While within 120 ft. of you, you can communicate telepathically and can see/hear through its senses as a bonus action." }
-    ],
-    actions: [
-      { name:"Force-Empowered Rend", toHit:6, damage:"1d4+3", type:"force", text:"Melee Weapon Attack, reach 5 ft., one target. (+prof+Int mod to hit, 1d4+Int mod damage — recompute for your level.)" }
-    ]
+    languages: "understands the languages you know",
+    dynamic: function(c){
+      return {
+        hp: Math.max(1, c.level + c.intMod), hitDice: `Artificer level ${c.level} + Int mod ${c.intMod}`,
+        traits: [
+          { name:"Evasion", text:"If it is subjected to an effect that allows a Dexterity save for half damage, it takes no damage on a success and half on a failure." },
+          { name:"Telepathic Bond", text:"While within 120 ft. of you, you can communicate telepathically and, as a bonus action, see/hear through its senses." }
+        ],
+        actions: [
+          { name:"Force Strike", toHit:c.atk, damage:`1d4+${c.prof}`, type:"force", text:`Ranged spell attack, range 30 ft. (uses your spell attack bonus). 1d4 + your proficiency bonus force damage. It acts only when you command it (bonus action), or it Dodges.` }
+        ]
+      };
+    },
+    traits: [], actions: []
   },
   giantSpider: {
     name: "Giant Spider",
@@ -180,7 +260,7 @@ const SUMMON_LIBRARY = {
   }
 
   function addSummon(libId){
-    const def = SUMMON_LIBRARY[libId];
+    const def = resolveSummonDef(libId);
     if(!def) return;
     const list = readActive();
     const maxHp = typeof def.hp === 'number' ? def.hp : null;
@@ -306,7 +386,7 @@ const SUMMON_LIBRARY = {
       return;
     }
     container.innerHTML = list.map(s=>{
-      const def = SUMMON_LIBRARY[s.libId];
+      const def = resolveSummonDef(s.libId);
       if(!def) return '';
       const hpText = (typeof def.hp === 'number') ? `${s.currentHp!=null?s.currentHp:def.hp}/${def.hp} HP` : 'HP varies';
       return `<div class="summon-chip" data-id="${s.id}">
@@ -336,7 +416,7 @@ const SUMMON_LIBRARY = {
   // ---------------------------------------------------------------------
   function openSummonPicker(){
     const listEl = document.getElementById('summonPickerList');
-    listEl.innerHTML = Object.entries(SUMMON_LIBRARY).map(([id, def])=>`
+    listEl.innerHTML = Object.keys(SUMMON_LIBRARY).map(id=>[id, resolveSummonDef(id)]).map(([id, def])=>`
       <div class="summon-picker-item" data-id="${id}">
         <span class="sp-name">${def.name}</span>
         <span class="sp-meta">${def.size} ${def.type} · CR ${def.cr}</span>
@@ -421,7 +501,7 @@ const SUMMON_LIBRARY = {
     const list = readActive();
     const entry = list.find(s => s.id === instanceId);
     if(!entry) return;
-    const def = SUMMON_LIBRARY[entry.libId];
+    const def = resolveSummonDef(entry.libId);
     if(!def) return;
 
     document.getElementById('summonDrawerTitle').textContent = entry.nickname || def.name;

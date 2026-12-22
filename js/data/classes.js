@@ -33,7 +33,7 @@ const SUBCLASSES = {
     tool: "Woodcarver's Tools",
     bonusSpells: {3:['Shield','Thunderwave'], 5:['Scorching Ray','Shatter'], 9:['Fireball','Wind Wall'], 13:['Ice Storm','Wall of Fire'], 17:['Cone of Cold','Wall of Force']},
     features: [
-      {lvl:3, text:"Eldritch Cannon: Create a Small/Tiny cannon (Flamethrower, Force Ballista, or Protector) as an action; activate it with a bonus action within 60 ft."},
+      {lvl:3, text:"Eldritch Cannon: Create a Small/Tiny cannon (Flamethrower, Force Ballista, or Protector) as an action; activate it with a bonus action within 60 ft. Use the Summons panel → + Add Summon → Eldritch Cannon — HP (5 × level), save DC, attack and damage scale automatically. Bonus spells (Shield, Thunderwave…) are added to your spell list."},
       {lvl:5, text:"Arcane Firearm: Turn a wand, staff, or rod into a focus that adds a d8 to one damage roll whenever you cast an artificer spell through it."},
       {lvl:9, text:"Explosive Cannon: Your cannon's damage rolls +1d8; you can detonate it for 3d8 force damage in a 20-ft burst."},
       {lvl:15, text:"Fortified Position: Half cover for you and allies within 10 ft of your cannon; you can maintain two cannons at once."}
@@ -533,25 +533,28 @@ const CLASSES = {
 };
 
 // ============================================================================
-// Artificer Infusions picker — a proper checklist instead of a wall of text
-// buried in Features. Self-contained: doesn't touch js/app.js. Persists via
-// the sheet's existing generic [name]-field save/load, same pattern as
-// js/data/summons.js's #activeSummonsField.
+// Artificer Infusions picker — full TCoE list, level-gated, with Replicate
+// Magic Item (learn it several times, pick the item, drop it in the inventory).
+// Persists via the hidden #knownInfusionsField (JSON), same as before.
+// Entry shape: {id, key, appliedTo, infused, item, custom}
 // ============================================================================
 
 const INFUSIONS_LIBRARY = [
-  { id:'enhancedDefense', name:'Enhanced Defense', text:'+1 AC to a suit of armor, or +1 AC to a shield, while worn/carried.' },
-  { id:'enhancedWeapon', name:'Enhanced Weapon', text:'+1 to attack and damage rolls with a nonmagical weapon.' },
-  { id:'repeatingShot', name:'Repeating Shot', text:'+1 to attack and damage rolls with a nonmagical ammunition-using weapon; it never needs ammunition when infused.' },
-  { id:'resistantArmor', name:'Resistant Armor', text:'While worn, grants resistance to one damage type you choose when you infuse it.' },
-  { id:'enhancedArcaneFocus', name:'Enhanced Arcane Focus', text:'+1 to spell attack rolls made with this item as a focus, and it can channel your spells.' },
-  { id:'homunculusServant', name:'Homunculus Servant', text:'Infuse a gem, crystal, or metal figurine to create a Tiny construct companion (see the Summons panel).' },
-  { id:'bootsWindingPath', name:'Boots of the Winding Path', text:'As a bonus action, teleport to a spot you\'ve previously marked while wearing them.' },
-  { id:'replicateMagicItem', name:'Replicate Magic Item', text:'Pick from a DMG list of minor magic items (Bag of Holding, Goggles of Night, Cloak of Elvenkind, etc.) — write which one in the notes.' },
-  { id:'mindSharpener', name:'Mind Sharpener', text:'While holding it, gain temporary HP when you start Concentrating, and advantage on Concentration checks while you have any of those temp HP left.' },
-  { id:'radiantWeapon', name:'Radiant Weapon', text:'+1 weapon; can flare to shed light and, once per turn on a hit, add 1d4 radiant damage.' },
-  { id:'returningWeapon', name:'Returning Weapon', text:'A thrown weapon that flies back to your hand right after it\'s thrown or after missing/hitting.' },
-  { id:'armorOfMagicalStrength', name:'Armor of Magical Strength', text:'While worn, store up to 20 temporary HP (as a bonus action reaction to being reduced to 0) — infuse into a suit of armor.' }
+  { id:'armorOfMagicalStrength', lvl:6, name:'Armor of Magical Strength', text:'Armor (attunement). 6 charges: add your Int mod (min +1) to Strength checks/saves, or use your reaction to resist being knocked prone / moved. Regains 1d6 charges at dawn.' },
+  { id:'arcanePropulsionArmor', lvl:14, name:'Arcane Propulsion Armor', text:'Armor (attunement). +5 ft speed; gauntlets are magic weapons (1d8 force, thrown 20/60, return to you); can\'t be removed against your will; replaces a missing limb.' },
+  { id:'bootsWindingPath', lvl:6, name:'Boots of the Winding Path', text:'Boots (attunement). Bonus action: teleport up to 15 ft to an unoccupied space you can see that you occupied this turn or last.' },
+  { id:'enhancedArcaneFocus', lvl:2, name:'Enhanced Arcane Focus', text:'Rod, staff or wand (attunement). +1 to spell attack rolls (+2 at 10th level); ignore half cover on spell attacks.' },
+  { id:'enhancedDefense', lvl:2, name:'Enhanced Defense', text:'Armor or shield. +1 AC (+2 at 10th level).' },
+  { id:'enhancedWeapon', lvl:2, name:'Enhanced Weapon', text:'Simple or martial weapon. +1 to attack and damage (+2 at 10th level).' },
+  { id:'helmOfAwareness', lvl:10, name:'Helm of Awareness', text:'Helmet (attunement). Advantage on initiative; you can\'t be surprised while conscious.' },
+  { id:'homunculusServant', lvl:2, name:'Homunculus Servant', text:'Gem or crystal worth 100+ gp. Creates a Tiny construct companion — add it from the Summons panel.' },
+  { id:'mindSharpener', lvl:2, name:'Mind Sharpener', text:'Armor or robes. 4 charges: reaction to turn a failed Concentration save into a success. Regains 1d4 charges at dawn.' },
+  { id:'radiantWeapon', lvl:6, name:'Radiant Weapon', text:'Simple or martial weapon (attunement). +1; 4 charges. Bonus action: shed 30-ft light. Reaction when hit within 5 ft: spend a charge to blind the attacker (Con save). Regains 1d4 charges at dawn.' },
+  { id:'repeatingShot', lvl:2, name:'Repeating Shot', text:'Weapon with the ammunition property. +1 to attack and damage; makes its own ammunition, ignores the loading property.' },
+  { id:'replicateMagicItem', lvl:2, name:'Replicate Magic Item', text:'Learn it once per item you want to be able to make (e.g. "Replicate Magic Item – Alchemy Jug"). Pick the item below, then create it in your inventory.', replicate:true },
+  { id:'resistantArmor', lvl:6, name:'Resistant Armor', text:'Armor (attunement). Resistance to one damage type chosen when infused (acid, cold, fire, force, lightning, necrotic, poison, psychic, radiant or thunder).' },
+  { id:'returningWeapon', lvl:2, name:'Returning Weapon', text:'Simple or martial weapon with the thrown property. +1 to attack and damage; flies back to your hand right after being thrown.' },
+  { id:'spellRefuelingRing', lvl:6, name:'Spell-Refueling Ring', text:'Ring (attunement, spellcaster). Action, once per dawn: regain one expended spell slot of 3rd level or lower.' }
 ];
 
 // level -> known infusions / max simultaneously infused items
@@ -563,20 +566,59 @@ const INFUSION_PROGRESSION = [
   { lvl:2, known:4, active:2 }
 ];
 
+// Replicable magic items (attune = needs attunement). desc is a short reminder; full rules are in the DMG.
+const REPLICABLE_ITEMS = [
+  { lvl:2, name:'Alchemy Jug', attune:false, rarity:'Uncommon', weight:12, slotType:'none',
+    desc:"[Type] Wondrous item (ceramic jug)\n\n[Description]\nThis ceramic jug appears to be able to hold a gallon of liquid and weighs 12 pounds whether full or empty. Sloshing sounds can be heard from within the jug when it is shaken, even if the jug is empty.\n\n[Properties]\n- [Command] You can use an action and name one liquid from the table below to cause the jug to produce the chosen liquid. You can then use an action to close the jug's mouth to stop the liquid. The jug can produce up to 2 gallons a minute.\n- [Daily limit] Once the jug has produced its maximum amount of a liquid, it can't produce more of that liquid until the next dawn. Each liquid has its own daily maximum.\n- [Liquids] Acid (8 ounces) · Basic poison (½ ounce) · Beer (4 gallons) · Honey (1 gallon) · Mayonnaise (2 gallons) · Oil (1 quart) · Vinegar (2 gallons) · Water, fresh (8 gallons) · Water, salt (12 gallons) · Wine (1 gallon)\n\n[Note] Created with the Artificer's Replicate Magic Item infusion." },
+  { lvl:2, name:'Bag of Holding', attune:false, rarity:'Uncommon', weight:15, desc:'Holds up to 500 lb / 64 cubic ft in an extradimensional space; always weighs 15 lb. See DMG.' },
+  { lvl:2, name:'Cap of Water Breathing', attune:false, rarity:'Uncommon', weight:1, slotType:'head', desc:'While wearing it you can breathe underwater.' },
+  { lvl:2, name:'Goggles of Night', attune:false, rarity:'Uncommon', weight:1, slotType:'head', desc:'Grants darkvision out to 60 ft (or extends existing darkvision by 60 ft).' },
+  { lvl:2, name:'Rope of Climbing', attune:false, rarity:'Uncommon', weight:3, desc:'60-ft silk rope that can animate on command (move, knot, fasten, coil). See DMG.' },
+  { lvl:2, name:'Sending Stones', attune:false, rarity:'Uncommon', weight:0.5, desc:'A pair of stones: action to cast Sending to the holder of the other stone. Usable once per dawn. See DMG.' },
+  { lvl:2, name:'Wand of Magic Detection', attune:false, rarity:'Uncommon', weight:1, desc:'3 charges: cast Detect Magic. Regains 1d3 charges at dawn.' },
+  { lvl:2, name:'Wand of Secrets', attune:false, rarity:'Uncommon', weight:1, desc:'3 charges: detects secret doors and traps within 30 ft. Regains 1d3 charges at dawn.' },
+  { lvl:6, name:'Boots of Elvenkind', attune:false, rarity:'Uncommon', weight:1, slotType:'feet', desc:'Your steps make no sound; advantage on Dexterity (Stealth) checks that rely on moving silently.' },
+  { lvl:6, name:'Cloak of Elvenkind', attune:true, rarity:'Uncommon', weight:1, slotType:'back', desc:'Advantage on Stealth checks; creatures have disadvantage on Perception checks to see you while the hood is up.' },
+  { lvl:6, name:'Cloak of the Manta Ray', attune:false, rarity:'Uncommon', weight:1, slotType:'back', desc:'Hood up: breathe underwater and swim speed 60 ft.' },
+  { lvl:6, name:'Eyes of Charming', attune:true, rarity:'Uncommon', weight:0.1, desc:'3 charges: cast Charm Person (DC 13). Regains 1d3 charges at dawn.' },
+  { lvl:6, name:'Gloves of Thievery', attune:false, rarity:'Uncommon', weight:0.1, slotType:'hands', desc:'Invisible while worn; +5 to Sleight of Hand checks and to picking locks.' },
+  { lvl:6, name:'Lantern of Revealing', attune:false, rarity:'Uncommon', weight:2, desc:'Bullseye lantern: reveals invisible creatures and objects in its light. See DMG.' },
+  { lvl:6, name:'Pipes of Haunting', attune:false, rarity:'Uncommon', weight:2, desc:'Frightening tune (DC 15 Wisdom save, 30 ft). 3 charges. See DMG.' },
+  { lvl:6, name:'Ring of Water Walking', attune:false, rarity:'Uncommon', weight:0, slotType:'ring', desc:'Walk on liquid surfaces as if solid ground.' },
+  { lvl:10, name:'Boots of Striding and Springing', attune:true, rarity:'Uncommon', weight:1, slotType:'feet', desc:'Walking speed 30 ft minimum, not reduced by encumbrance; jump distance tripled.' },
+  { lvl:10, name:'Bracers of Archery', attune:true, rarity:'Uncommon', weight:1, slotType:'hands', desc:'Proficiency with longbow and shortbow; +2 damage on ranged attacks with them.' },
+  { lvl:10, name:'Brooch of Shielding', attune:true, rarity:'Uncommon', weight:0, slotType:'neck', desc:'Resistance to force damage and immunity to Magic Missile.' },
+  { lvl:10, name:'Broom of Flying', attune:false, rarity:'Uncommon', weight:3, desc:'Fly speed 50 ft while you ride it. See DMG.' },
+  { lvl:10, name:'Hat of Disguise', attune:true, rarity:'Uncommon', weight:1, slotType:'head', desc:'Cast Disguise Self at will while wearing it.' },
+  { lvl:10, name:'Slippers of Spider Climbing', attune:true, rarity:'Uncommon', weight:1, slotType:'feet', desc:'Climb difficult surfaces and ceilings with hands free; climb speed equal to walking speed (not on slippery surfaces).' },
+  { lvl:10, name:'Ventilating Lungs', attune:true, rarity:'Uncommon', weight:0, desc:'Breathe underwater (see Tasha\'s Cauldron of Everything).' },
+  { lvl:10, name:'Winged Boots', attune:true, rarity:'Uncommon', weight:1, slotType:'feet', desc:'Fly speed equal to walking speed for up to 4 hours a day. See DMG.' },
+  { lvl:14, name:'Amulet of Health', attune:true, rarity:'Rare', weight:1, slotType:'neck', desc:'Your Constitution becomes 19 (no effect if already 19+).' },
+  { lvl:14, name:'Arcane Propulsion Arm', attune:true, rarity:'Rare', weight:5, desc:'Prosthetic limb, see Tasha\'s Cauldron of Everything.' },
+  { lvl:14, name:'Belt of Hill Giant Strength', attune:true, rarity:'Rare', weight:1, slotType:'belt', desc:'Your Strength becomes 21 (no effect if already 21+).' },
+  { lvl:14, name:'Boots of Levitation', attune:true, rarity:'Rare', weight:1, slotType:'feet', desc:'Cast Levitate on yourself at will.' },
+  { lvl:14, name:'Boots of Speed', attune:true, rarity:'Rare', weight:1, slotType:'feet', desc:'Bonus action: double walking speed for up to 10 min a day. See DMG.' },
+  { lvl:14, name:'Bracers of Defense', attune:true, rarity:'Rare', weight:1, slotType:'hands', desc:'+2 AC while wearing no armor and no shield.' },
+  { lvl:14, name:'Cloak of the Bat', attune:true, rarity:'Rare', weight:1, slotType:'back', desc:'Advantage on Stealth; fly in dim light/darkness. See DMG.' },
+  { lvl:14, name:'Dimensional Shackles', attune:false, rarity:'Rare', weight:2, desc:'Bind a creature and prevent it from teleporting or planar travel. See DMG.' },
+  { lvl:14, name:'Gem of Seeing', attune:true, rarity:'Rare', weight:0, desc:'3 charges: truesight 120 ft for 10 min. Regains 1d3 charges at dawn.' },
+  { lvl:14, name:'Horn of Blasting', attune:false, rarity:'Rare', weight:2, desc:'Thunderous blast, 15-ft cone (Con save DC 15). See DMG.' },
+  { lvl:14, name:'Ring of Free Action', attune:true, rarity:'Rare', weight:0, slotType:'ring', desc:'Difficult terrain doesn\'t cost extra movement; paralysis/restraint can\'t reduce your speed. See DMG.' },
+  { lvl:14, name:'Ring of Protection', attune:true, rarity:'Rare', weight:0, slotType:'ring', desc:'+1 AC and +1 to all saving throws.', fx:{ac:1} },
+  { lvl:14, name:'Ring of the Ram', attune:true, rarity:'Rare', weight:0, slotType:'ring', desc:'Force-ram attack, 3 charges. See DMG.' }
+];
+
 (function(){
 
   function infusionCaps(){
     const classLevelField = document.querySelector('[name="classLevel"]');
     const text = classLevelField ? classLevelField.value : '';
-    const m = text.match(/(\d+)/);
-    const level = m ? parseInt(m[1], 10) : 0;
     const isArtificer = /artificer/i.test(text);
+    let m = text.match(/artificer\D*(\d+)/i) || text.match(/(\d+)/);
+    let level = m ? parseInt(m[1], 10) : 0;
+    if(!level && isArtificer && typeof ACTIVE !== 'undefined' && ACTIVE.level) level = ACTIVE.level;
     const tier = INFUSION_PROGRESSION.find(t => level >= t.lvl);
-    return {
-      level, isArtificer,
-      known: tier ? tier.known : 0,
-      active: tier ? tier.active : 0
-    };
+    return { level, isArtificer, known: tier ? tier.known : 0, active: tier ? tier.active : 0 };
   }
 
   function readKnown(){
@@ -588,21 +630,47 @@ const INFUSION_PROGRESSION = [
     const field = document.getElementById('knownInfusionsField');
     if(field) field.value = JSON.stringify(list);
   }
+  const esc = t => String(t==null?'':t).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const keyOf = e => e.key || e.id;
+  const reachable = (caps, lvl) => !caps.isArtificer || caps.level >= lvl;
 
   function renderSummary(){
     const el = document.getElementById('infusionsSummary');
     if(!el) return;
     const caps = infusionCaps();
     const known = readKnown();
+    const infused = known.filter(k=>k.infused).length;
     let text;
     if(!caps.isArtificer){
-      text = `Class field doesn't say "Artificer" — showing the full reference list with no known-count limit.`;
+      text = `Class field doesn't say "Artificer" — showing everything with no limits.`;
     } else if(caps.level < 2){
       text = `Infuse Item unlocks at Artificer level 2 — set your level first.`;
     } else {
-      text = `Known: ${known.length} / ${caps.known} · Max infused at once: ${caps.active}`;
+      text = `Known: ${known.length} / ${caps.known} · Currently infused: ${infused} / ${caps.active}`;
     }
     el.innerHTML = `<span style="font-size:12px;">${text}</span>`;
+  }
+
+  function replicateBlock(entry, caps){
+    const opts = [2,6,10,14].map(l=>{
+      const items = REPLICABLE_ITEMS.filter(i=>i.lvl===l);
+      return `<optgroup label="Level ${l}${reachable(caps,l)?'':' (locked)'}">${items.map(i=>`<option value="${esc(i.name)}"${i.name===entry.item?' selected':''}${reachable(caps,l)?'':' disabled'}>${esc(i.name)}${i.attune?' *':''}</option>`).join('')}</optgroup>`;
+    }).join('');
+    const isCustom = entry.item === '__custom';
+    const def = REPLICABLE_ITEMS.find(i=>i.name===entry.item);
+    return `<div class="infusion-item checked" data-key="${esc(keyOf(entry))}" data-rep="1">
+      <div class="if-row"><div style="flex:1;">
+        <div class="if-name">Replicate Magic Item</div>
+        <select class="plain-input rep-select" style="width:100%; margin-top:4px;"><option value="">— choose an item —</option>${opts}<option value="__custom"${isCustom?' selected':''}>Other Common magic item (type name)…</option></select>
+        ${isCustom ? `<input type="text" class="plain-input rep-custom" placeholder="Common magic item name" value="${esc(entry.custom||'')}" style="width:100%; margin-top:4px;">` : ''}
+        ${def ? `<div class="if-text" style="margin-top:4px;">${esc(def.desc.split('\n')[0].startsWith('[')?'Alchemy-style item — details are saved on the inventory entry.':def.desc)}${def.attune?' <em>(requires attunement)</em>':''}</div>` : ''}
+        <div style="display:flex; gap:8px; margin-top:6px; flex-wrap:wrap; align-items:center;">
+          <label style="font-size:12px;"><input type="checkbox" class="if-infused" ${entry.infused?'checked':''}> Currently infused</label>
+          <button type="button" class="btn small rep-make" ${(def||(isCustom&&entry.custom))?'':'disabled'}>📦 Create in inventory</button>
+          <button type="button" class="btn small rep-del" title="Forget this infusion">Remove</button>
+        </div>
+      </div></div>
+    </div>`;
   }
 
   function renderList(){
@@ -610,45 +678,94 @@ const INFUSION_PROGRESSION = [
     if(!container) return;
     const known = readKnown();
     const caps = infusionCaps();
-    container.innerHTML = INFUSIONS_LIBRARY.map(inf=>{
+    let html = '';
+    INFUSIONS_LIBRARY.forEach(inf=>{
+      const locked = !reachable(caps, inf.lvl);
+      if(inf.replicate){
+        const entries = known.filter(k=>k.id===inf.id);
+        html += `<div class="infusion-item" style="${locked?'opacity:.5;':''}"><div class="if-name">${inf.name} <span style="font-weight:400; font-size:11px; color:var(--ink-soft);">· Lv ${inf.lvl}</span></div>
+          <div class="if-text">${inf.text}</div></div>`;
+        entries.forEach(e=>{ html += replicateBlock(e, caps); });
+        if(!locked) html += `<button type="button" class="btn small rep-add" style="margin:2px 0 10px;">+ Learn Replicate Magic Item</button>`;
+        return;
+      }
       const entry = known.find(k => k.id === inf.id);
       const checked = !!entry;
-      return `<div class="infusion-item${checked?' checked':''}" data-id="${inf.id}">
+      html += `<div class="infusion-item${checked?' checked':''}" data-id="${inf.id}" style="${locked&&!checked?'opacity:.5;':''}">
         <div class="if-row">
-          <input type="checkbox" class="if-check" ${checked?'checked':''}>
-          <div>
-            <div class="if-name">${inf.name}</div>
+          <input type="checkbox" class="if-check" ${checked?'checked':''} ${locked&&!checked?'disabled':''}>
+          <div style="flex:1;">
+            <div class="if-name">${inf.name} <span style="font-weight:400; font-size:11px; color:var(--ink-soft);">· Lv ${inf.lvl}${locked?' (locked)':''}</span></div>
             <div class="if-text">${inf.text}</div>
           </div>
         </div>
-        <input type="text" class="if-applied" placeholder="Applied to which item? (optional)" value="${entry && entry.appliedTo ? entry.appliedTo.replace(/"/g,'&quot;') : ''}">
+        <input type="text" class="if-applied" placeholder="Applied to which item? (optional)" value="${entry && entry.appliedTo ? esc(entry.appliedTo) : ''}">
+        <label class="if-inf-row" style="display:${checked?'block':'none'}; font-size:12px; margin-top:4px;"><input type="checkbox" class="if-infused" ${entry&&entry.infused?'checked':''}> Currently infused</label>
       </div>`;
-    }).join('');
+    });
+    container.innerHTML = html;
 
-    container.querySelectorAll('.infusion-item').forEach(row=>{
+    const atKnownCap = () => caps.isArtificer && caps.known && readKnown().length >= caps.known;
+    const atActiveCap = () => caps.isArtificer && caps.active && readKnown().filter(k=>k.infused).length >= caps.active;
+    const toast = m => { if(typeof showToast === 'function') showToast(m, 'warn'); };
+
+    container.querySelectorAll('.infusion-item[data-id]').forEach(row=>{
       const id = row.dataset.id;
       const checkbox = row.querySelector('.if-check');
       const appliedInput = row.querySelector('.if-applied');
+      const infusedBox = row.querySelector('.if-infused');
       checkbox.addEventListener('change', ()=>{
         let list = readKnown();
         if(checkbox.checked){
-          if(caps.isArtificer && caps.known && list.length >= caps.known){
-            checkbox.checked = false;
-            if(typeof showToast === 'function') showToast(`You only know ${caps.known} infusions at this level — uncheck one first.`, 'warn');
-            return;
-          }
-          list.push({ id, appliedTo:'' });
+          if(atKnownCap()){ checkbox.checked = false; toast(`You only know ${caps.known} infusions at this level — uncheck one first.`); return; }
+          list.push({ id, appliedTo:'', infused:false });
         } else {
           list = list.filter(k => k.id !== id);
         }
-        writeKnown(list);
-        row.classList.toggle('checked', checkbox.checked);
-        renderSummary();
+        writeKnown(list); refreshInfusions();
       });
       appliedInput.addEventListener('input', ()=>{
-        const list = readKnown();
-        const entry = list.find(k => k.id === id);
+        const list = readKnown(); const entry = list.find(k => k.id === id);
         if(entry){ entry.appliedTo = appliedInput.value; writeKnown(list); }
+      });
+      infusedBox.addEventListener('change', ()=>{
+        const list = readKnown(); const entry = list.find(k => k.id === id); if(!entry) return;
+        if(infusedBox.checked && atActiveCap()){ infusedBox.checked = false; toast(`You can only have ${caps.active} infused items at once — un-infuse one first.`); return; }
+        entry.infused = infusedBox.checked; writeKnown(list); renderSummary();
+      });
+    });
+
+    const add = container.querySelector('.rep-add');
+    if(add) add.addEventListener('click', ()=>{
+      if(atKnownCap()){ toast(`You only know ${caps.known} infusions at this level.`); return; }
+      const list = readKnown(); list.push({ id:'replicateMagicItem', key:'rep_'+Date.now(), item:'', infused:false }); writeKnown(list); refreshInfusions();
+    });
+    container.querySelectorAll('.infusion-item[data-rep]').forEach(row=>{
+      const key = row.dataset.key;
+      const find = l => l.find(k => keyOf(k) === key && k.id==='replicateMagicItem');
+      row.querySelector('.rep-select').addEventListener('change', e=>{
+        const list = readKnown(); const en = find(list); if(!en) return; en.item = e.target.value; writeKnown(list); refreshInfusions();
+      });
+      const cust = row.querySelector('.rep-custom');
+      if(cust) cust.addEventListener('input', ()=>{ const list = readKnown(); const en = find(list); if(!en) return; en.custom = cust.value; writeKnown(list); row.querySelector('.rep-make').disabled = !cust.value.trim(); });
+      row.querySelector('.if-infused').addEventListener('change', e=>{
+        const list = readKnown(); const en = find(list); if(!en) return;
+        if(e.target.checked && atActiveCap()){ e.target.checked = false; toast(`You can only have ${caps.active} infused items at once — un-infuse one first.`); return; }
+        en.infused = e.target.checked; writeKnown(list); renderSummary();
+      });
+      row.querySelector('.rep-del').addEventListener('click', ()=>{ writeKnown(readKnown().filter(k=>!(keyOf(k)===key && k.id==='replicateMagicItem'))); refreshInfusions(); });
+      row.querySelector('.rep-make').addEventListener('click', ()=>{
+        const en = find(readKnown()); if(!en) return;
+        const def = REPLICABLE_ITEMS.find(i=>i.name===en.item);
+        const name = def ? def.name : (en.custom||'').trim(); if(!name) return;
+        if(!window.InventoryAPI){ toast('Inventory not available.'); return; }
+        window.InventoryAPI.give({
+          name: name + ' (infused)', cat:'magic', rarity: def ? def.rarity : 'Common', attune: !!(def && def.attune),
+          weight: def ? def.weight : 0, slotType: (def && def.slotType) || 'none', value:'',
+          desc: def ? (def.desc.startsWith('[') ? def.desc : `[Type] Replicated magic item (Artificer infusion)\n\n[Description]\n${def.desc}`) : `[Type] Replicated Common magic item (Artificer infusion)`,
+          fx: def && def.fx ? def.fx : undefined
+        });
+        if(typeof showToast === 'function') showToast(`${name} created — check your Inventory.`);
       });
     });
   }
@@ -674,9 +791,6 @@ const INFUSION_PROGRESSION = [
     if(closeBtn) closeBtn.addEventListener('click', closeInfusions);
     if(overlay) overlay.addEventListener('click', (e)=>{ if(e.target===overlay) closeInfusions(); });
     document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeInfusions(); });
-
-    // Load File doesn't fire input/change events on restored fields, so
-    // re-render shortly after a file is chosen to pick up loaded infusions.
     const fileInput = document.getElementById('fileInput');
     if(fileInput) fileInput.addEventListener('change', ()=> setTimeout(refreshInfusions, 400));
   }
